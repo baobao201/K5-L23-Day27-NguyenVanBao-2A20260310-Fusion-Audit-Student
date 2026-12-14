@@ -122,6 +122,15 @@ Mỗi bộ `sequence, frame, camera` mới chiếm một dòng theo [quy định
 - P3 cũng cho phát đoạn 0–10 trên cam05. Cần xác định các frame thực sự hiển thị và cách tính lượt phát lại. Nếu cả đoạn đều tính, 11 ảnh cộng frame 12 và 13 là **13 lượt trên 03**, vượt trần 10. Chín frame còn lại trong đoạn chưa có thông tin riêng để ghi. Trong lúc đối soát, chỉ dùng lại ảnh đã ghi hoặc xem riêng 3D theo mục 3.
 - P3 đã xác nhận hướng cuboid đổi ở frame 5–6, nhưng chưa xác định camera trong lần kiểm hướng (bàn giao `6078340`). Chỉ tính thêm lượt nếu đã mở ảnh camera mới. Không cộng lượt cho riêng thao tác xem hướng 3D. Hai cờ đổi ID ở frame 11 → 12 vẫn chờ kiểm. Không suy ra lượt đã xem từ kế hoạch của công cụ P4.
 
+### Đối chiếu lịch đề xuất với nhật ký
+
+Trong [bản demo của Kiên](tinh-nang/cockpit_report.html) ở commit `6a8e991`, công cụ đề xuất **14 lần kiểm tra track trên 11 ảnh khác nhau**. Ba ảnh có hai track cùng được đề xuất là 01/cam03 frame 8, 03/cam05 frame 0 và 03/cam01 frame 12. Khi tính quỹ, mỗi ảnh chỉ tính một lần.
+
+So theo bộ `sequence, frame, camera`, **8/11 ảnh đề xuất trùng với nhật ký**. Việc trùng ảnh chưa chứng minh từng track trên đó đã được kiểm. Nhật ký vẫn có **14/30 lượt tạm ghi**. Ba ảnh chỉ có trong lịch đề xuất cần xử lý như sau.
+
+- **03/cam01, frame 6 và 12.** Chưa có xác nhận mở hai ảnh này. Ở frame 12, ảnh đã ghi là **cam05**. Để kiểm lại ID 4 và 6, dùng ảnh đó hoặc góc nhìn 3D như mục 3.
+- **04/cam05, frame 7.** P2 đã kiểm giữa đoạn tại [frame 8](audit_log.csv#L7). Track 90 đã đủ 3/3 lượt nên không mở thêm frame 7.
+
 ### T4 · Sequence 05, tách riêng khỏi precision 01–04
 
 [P1 báo đã chạy một lần](../report/team/2A202603104_NguyenVanBao.md#L37-L41) sau tag `lock-d27` (`b2254d3`). P2 đối chiếu [ngưỡng](thresholds.yaml) với tag và đọc [kết quả P1 đã đẩy](flags_holdout.csv) ở commit `657c714`. Ngưỡng khớp bản khóa. Ba dòng cờ chưa có `checked/correct`. Hiện chưa có lượt mở ảnh 05 nào được bàn giao cho P2.
@@ -142,6 +151,8 @@ Mỗi bộ `sequence, frame, camera` mới chiếm một dòng theo [quy định
 | Cờ đúng đã chốt | 04, track 5, cam01, frame 0 và 19. Chiều dài hộp 9,50 m so với cụm điểm 4,77 m. Độ rộng chiếu / detection lần lượt 155,44 / 109,40 px và 155,95 / 110,90 px. | Hộp quá dài suốt frame 0–19 (`LBL`). |
 | Nghi báo sai khi thử 1 px | 02, cam01, frame 0–3. Chênh lệch xe chạy và xe đỗ 1,36 px. Riêng track 8, độ lệch tăng từ 3,64 lên 48,20 px khi dịch nhãn +2 frame (4 cặp). | Ghép cùng frame tốt nhất cả 4 lần. Giữ 6 px. |
 
-Dùng bảng mục 1 cho slide 2. **Precision 6/6 trên 6/8 cờ đã chốt.** Chưa có cờ sai chính thức. Ghi rõ ví dụ 1 px là thử nghiệm riêng. Nếu 03 có cờ sai được xác nhận, thay ví dụ thử bằng cờ đó và cập nhật mẫu số.
+Đã đối chiếu [slide 2–3](present.pdf) của Kiên ở commit `6a8e991` với bảng mục 1 và 4. Cả 6 dòng precision và 36 số đo trung vị đều khớp. **Precision 6/6 trên 6/8 cờ đã chốt.** Chưa có cờ sai chính thức. Ghi rõ ví dụ 1 px là thử nghiệm riêng. Nếu 03 có cờ sai được xác nhận, thay ví dụ thử bằng cờ đó và cập nhật mẫu số.
 
 **Slide 3 · Calibration và đồng bộ.** Dùng bảng ba camera ở mục 4. Ở 01/cam03 từ frame 8, xe đỗ và xe chạy cùng lệch 18,78 và 20,41 px. Ở 03/cam05 trong frame 0–9, xe đỗ lệch 2,06 px còn xe chạy lệch 12,62 px. P1 đã xác nhận cả hai cờ. Với cam05, nguyên nhân cụ thể còn chờ đối chiếu timestamp.
+
+**Khi trình bày.** Trên slide 3, “sạch” ở 02 chỉ có nghĩa là không phát cờ với bộ ngưỡng đã khóa. Cả ba camera của 02 vẫn [giữ Hold](qc6.csv#L5-L7). Mức 9,67 px là trung vị của 10 hiệu theo frame. Mức 4,68 px dùng đủ 10 frame từ 10–19, còn phép thử 4,98 → 1,48 px chỉ so cùng 20 cặp ở frame 10–17.
