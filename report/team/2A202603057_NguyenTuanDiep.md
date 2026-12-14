@@ -1,0 +1,28 @@
+# Báo cáo cá nhân · Nguyễn Tuấn Điệp · 2A202603057
+
+## 1. Thông tin thành viên
+
+- Nguyễn Tuấn Điệp · MSSV 2A202603057 · nhóm N04, lớp K5-L23
+- Bí danh P3 (ID 103) · Trưởng QC, phụ trách sequence 03, `qc6.csv` và `decision.md`.
+
+## 2. Phần việc và phân tích hiện có
+
+Tôi phụ trách đề xuất `calib_min_frames=3`, `moving_px=6,0` và `no_support_frames=3` trong [ngưỡng nhóm](../../ket-qua/thresholds.yaml). Ba frame liên tiếp tương đương 0,3 s ở 10 Hz, tránh báo từ 1–2 frame lẻ. Trong 41 track, 25 xe đỗ có tốc độ 0–0,75 m/s và 16 xe chạy 6,77–13,36 m/s; `moving_speed_ms=1,0` tách hai nhóm. Sequence 02 nghi sạch có chênh xe chạy/đỗ 1,36 px trên cam01 khi thử ngưỡng 1 px, còn sequence 03/cam05 có hiệu 9,67 px trong frame 0–9; điều này ủng hộ giữ 6 px. Ba frame dưới 10 điểm giúp tránh kết luận ghost từ một frame che khuất ngắn.
+
+Trên [sequence 03](../../ket-qua/flags_03.csv), bộ kiểm phát bốn cờ: cam05 `moving_only` frame 0–9 (hiệu 9,7 px); track 2 lật yaw 180° ở frame 6–9; track 4 và 6 có bước nhảy tâm khoảng 84 m/s ở frame 11→12. Nếu ghép chéo tâm track 4/6, khoảng cách chỉ còn 0,10/0,06 m, nên nghi đổi ID. **Tôi đã xem track 2 trong CVAT ở frame 5 và 6: tại frame 6, hộp quay ngược so với frame 5. Cờ `yaw_flip` là đúng theo quan sát này.** Ba cờ còn lại chưa được tôi xác nhận bằng ảnh.
+
+Số đo tôi dùng để tách calibration khỏi đồng bộ là residual xe đỗ/xe chạy trên cùng camera. Sequence 01/cam03 từ frame 8 có hai nhóm cùng lệch 18,78/20,41 px, gợi ý calibration `SNS`. Sequence 03/cam05 frame 0–9 có xe đỗ 2,06 px và xe chạy 12,62 px, gợi ý lệch thời gian `SNS` hoặc `PRC`. Cần quan sát CVAT và đối chiếu timestamp trước khi chốt họ lỗi.
+
+Khi lập QC, tôi sẽ không coi cờ `moving_only` kết thúc ở frame 9 là bằng chứng đồng bộ đã hết lỗi: phép ghép detection với nhãn dịch +2 frame trong `check_report.md` vẫn giảm median 4,98 xuống 1,48 px trên 20 cặp frame 10–17. Điều này thay đổi phạm vi cần kiểm từ riêng đoạn cờ 0–9 sang cả phần sau của cam05. Hiện quyết định cuối vẫn là Hold cho đơn vị chưa xác nhận.
+
+## 3. Bằng chứng và việc còn phải xác nhận
+
+- [track_health_01.csv](../../ket-qua/track_health_01.csv), [track_health_03.csv](../../ket-qua/track_health_03.csv), [flags_03.csv](../../ket-qua/flags_03.csv), [check_report.md](../../ket-qua/check_report.md) là căn cứ số liệu.
+- Task seq03 đã được đóng gói để tôi nạp lên CVAT; nháp QC chỉ lưu cục bộ trong `local/` và không phải phiếu QC nộp. Sau khi kiểm ảnh và có hold-out, tôi hoàn thiện `ket-qua/qc6.csv` cùng `ket-qua/decision.md`.
+- Quan sát trực tiếp của P3 đã xác nhận sự thay đổi hướng ở track 2, frame 5→6. Chưa ghi lượt này vào `audit_log.csv` vì tài liệu hiện chưa nêu camera đã mở; P2 cần bổ sung đúng camera, `reason` và `finding` trước khi P1 chốt `checked/correct` trong `flags_03.csv`. Ba cờ seq03 còn lại chưa xác nhận.
+
+## 4. Exit ticket
+
+1. **Xe đỗ khớp ảnh nhưng xe chạy lệch 10 px. Lỗi nhiều khả năng ở đâu, mã nguyên nhân gì?** Nghi lệch thời gian: xe chạy di chuyển trong khoảng trễ, xe đỗ thì không. Kiểm đồng hồ cảm biến (`SNS`) và phép ghép timestamp (`PRC`) trước khi gán mã gốc cuối.
+2. **Vì sao phải khóa ngưỡng trước khi chạy sequence 05?** Vì 05 là tập kiểm tra giữ lại. Nếu nhìn 05 rồi chỉnh ngưỡng, nhóm đã dùng dữ liệu kiểm tra để chọn tham số. Tag `lock-d27` cố định cấu hình và cờ 01–04 trước lần chạy 05 duy nhất.
+3. **`implied_speed` báo 80 m/s ở một xe con: hai nguyên nhân và một lượt mở ảnh để phân biệt?** Có thể hai xe đổi ID hoặc một tâm cuboid đặt sai. Với 0,1 s/frame, 80 m/s là bước nhảy 8 m. So tọa độ trước/sau trong nhãn, rồi mở một ảnh tại frame sau ở camera thấy cả hai xe: nếu mỗi box bám đúng xe nhưng ID đổi chéo thì nghi ID swap; nếu một box rời xe và cụm điểm LiDAR thì nghi tâm sai. Nếu bị che khuất, giữ Hold.
