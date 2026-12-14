@@ -58,7 +58,18 @@ v_max_car_ms: 50  # lý do: 16 xe chạy có tốc độ trung vị 6,77–13,36
 - **03, track 2, frame 6–9.** [P3 xác nhận lật hướng](../report/team/2A202603057_NguyenTuanDiep.md#L12) (`LBL`) khi bật `Cuboid orientation`. Giữa frame 5 và 6, tâm chỉ dịch 0,111 m trên mặt phẳng ngang, chiều dài và rộng giữ nguyên 4,29 × 1,87 m. Yaw đổi từ −180° sang 0° ở frame 6 rồi về −180° ở frame 10. Hai mốc 5 và 10 là căn cứ kiểm lại hướng. Ảnh mô phỏng chưa đủ để tự xác định đầu xe. P1 đã chốt [cờ này](flags_03.csv#L3) theo kết quả đối chiếu của P3.
 - **03, track 4 và 6.** Từ frame 11 sang 12, track 4 nhảy 8,45 m và track 6 nhảy 8,44 m trong 0,1 s. Nếu ghép chéo, hai khoảng cách chỉ còn 0,10 và 0,06 m. Nghi đổi ID (`LBL`). Tốc độ trung vị cả track 0,55 và 0,45 m/s che mất bước nhảy này.
 
-**Đối chiếu hai cờ tốc độ bằng dữ liệu số.** Ở frame 12, track 4 có đúng kích thước của track 6 ở frame 11 và ngược lại. Hai hộp vẫn có lần lượt 375 và 365 điểm LiDAR sau lọc nền. Trên [cam05, frame 12 đã ghi](audit_log.csv#L14), độ lệch tâm chỉ 0,65 và 3,00 px. Cả vị trí lẫn kích thước đều ủng hộ giả thuyết đổi ID. P3 có thể xem lại ảnh này, lưu ý hộp track 6 bị cắt ở mép trái. Các số đo trên do P2 tính, chưa có kết luận xem ảnh của P3 cho hai ID.
+### Kiểm hai cờ tốc độ của 03 mà không mở ảnh mới
+
+P2 thử đổi chéo hai ID từ frame 12 đến 19 trong bộ nhớ, giữ nguyên vị trí và kích thước từng hộp. Bảng so sánh tốc độ ở bước 11 → 12. Số điểm LiDAR sau lọc nền đi theo cùng vị trí vật lý qua hai frame.
+
+| ID ở frame 11 → 12 nếu ghép chéo | Tọa độ x (m) | Điểm LiDAR | Giữ ID gốc (m/s) | Ghép chéo (m/s) |
+| --- | --- | --- | ---: | ---: |
+| 4 → 6 | 23,03 → 23,09 | 348 → 365 | 84,46 | 0,99 |
+| 6 → 4 | 31,54 → 31,48 | 354 → 375 | 84,44 | 0,61 |
+
+Trên cùng 38 bước của hai track, số bước vượt 50 m/s giảm từ 2 xuống 0. Sau khi ghép chéo, mỗi xe giữ nguyên ba kích thước trong 20 frame, tốc độ lớn nhất là 1,14 m/s. Kết quả ủng hộ đổi ID (`LBL`). Phép thử giữ nguyên nhãn gốc và hai dòng cờ.
+
+**P3 có thể kiểm lại ngay, 0 lượt mới.** Dùng [03/cam05, frame 12 đã ghi](audit_log.csv#L14) và đối chiếu ID ở hai vị trí trên với nhãn số frame 11. Track 4 và 6 ở frame 12 lệch tâm lần lượt 0,65 và 3,00 px so với detection. Hộp track 6 bị cắt ở mép trái. Nếu ảnh chưa đủ rõ, chỉ xem thêm điểm và cuboid 3D ở frame 11–12 khi đã ẩn các camera. Chưa đủ bằng chứng thì giữ Hold. P2 sẽ bổ sung nhận xét vào dòng đã có sau khi P3 xác nhận, P1 chốt từng cờ riêng.
 
 ## 4. Calibration và đồng bộ · Slide 3
 
@@ -96,7 +107,7 @@ Mỗi bộ `sequence, frame, camera` mới chiếm một dòng theo [quy định
 **Phần còn chờ ở 03**
 
 - [P3 xác nhận mở riêng frame 0 và 12](../report/team/2A202603057_NguyenTuanDiep.md#L22-L23). Để tránh bỏ sót, nhật ký tạm tính thêm [frame 4 và frame ngay sau 12](../report/team/2A202603057_NguyenTuanDiep.md#L14) vì P3 có mô tả cụ thể. Các số px trong bốn dòng này do P2 tính từ dữ liệu số.
-- P3 cũng cho phát đoạn 0–10 trên cam05. Cần xác định các frame thực sự hiển thị và cách tính lượt phát lại. Nếu cả đoạn đều tính, 11 ảnh cộng frame 12 và 13 là **13 lượt trên 03**, vượt trần 10. Chín frame còn lại trong đoạn chưa có thông tin riêng để ghi. Tạm dừng mở ảnh mới của 03 đến khi đối soát xong.
+- P3 cũng cho phát đoạn 0–10 trên cam05. Cần xác định các frame thực sự hiển thị và cách tính lượt phát lại. Nếu cả đoạn đều tính, 11 ảnh cộng frame 12 và 13 là **13 lượt trên 03**, vượt trần 10. Chín frame còn lại trong đoạn chưa có thông tin riêng để ghi. Trong lúc đối soát, chỉ dùng lại ảnh đã ghi hoặc xem riêng 3D theo mục 3.
 - P3 đã xác nhận hướng cuboid đổi ở frame 5–6, nhưng [chưa xác định camera](../report/team/2A202603057_NguyenTuanDiep.md#L22). Chỉ tính thêm lượt nếu đã mở ảnh camera mới. Không cộng lượt cho riêng thao tác xem hướng 3D. Hai cờ đổi ID ở frame 11 → 12 vẫn chờ kiểm. Không suy ra lượt đã xem từ kế hoạch của công cụ P4.
 
 **Hold-out.** Dự kiến dành 5–8 lượt cho 05 sau khi P1 khóa ngưỡng và đối soát quỹ. P2 chỉ bổ sung những lượt thực tế do P1 hoặc P4 cung cấp đủ 7 trường.
