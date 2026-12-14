@@ -5,7 +5,7 @@
 - Họ tên **Vũ Duy Khanh** · MSSV **2A202603142**
 - Email `khanhvd.ldm.0299@gmail.com` · GitHub `@o0DzeroK0o`
 - Lớp K5-L23 · Nhóm N04 · Nhánh A · P2 (ID 102)
-- Trưởng nhật ký và phụ trách báo cáo bộ kiểm tra. Phân tích sequence 02, 04 và chuẩn bị nội dung slide 2–3.
+- Trưởng nhật ký và phụ trách báo cáo bộ kiểm tra. Phân tích sequence 02 và 04, tổng hợp lượt xem của nhóm và chuẩn bị số liệu slide 2–3 cho Kiên (P4).
 
 ## 2. Phần việc và đóng góp
 
@@ -31,14 +31,16 @@ Với sequence 02, thử hạ `moving_px` từ 6 xuống 1 px làm cam01 báo `m
 
 ### Dấu hiệu phân biệt calibration và đồng bộ
 
-Tôi tin nhất vào thay đổi của xe đỗ so với xe chạy trên cùng camera. Ở sequence 01, cam03, từ frame 8, xe đỗ và xe chạy cùng lệch mạnh, lần lượt 18,78 và 20,41 px. Hai nhóm trên hai camera còn lại đều dưới 3 px. Tôi nghi calibration riêng cam03 (`SNS`). Với sequence 03, cam05, frame 0–9, xe đỗ chỉ lệch 2,06 px trong khi xe chạy lệch 12,62 px. Ghép detection với nhãn muộn hơn hai frame làm trung vị giảm từ 4,98 còn 1,48 px trên cùng 20 cặp xe và frame trong đoạn 10–17 (`SNS` hoặc `PRC`). Vì thế tôi đề xuất kiểm tiếp thời gian ghép ảnh ngay cả khi bộ kiểm tra đã ngừng báo cờ.
+Tôi tin nhất vào thay đổi của xe đỗ so với xe chạy trên cùng camera. Ở sequence 01, cam03, từ frame 8, xe đỗ và xe chạy cùng lệch mạnh, lần lượt 18,78 và 20,41 px. Hai nhóm trên hai camera còn lại đều dưới 3 px. [P1 xác nhận lỗi calibration](../../ket-qua/flags_01.csv#L2) riêng cam03 (`SNS`). Với sequence 03, cam05, frame 0–9, xe đỗ chỉ lệch 2,06 px trong khi xe chạy lệch 12,62 px. Ghép detection với nhãn muộn hơn hai frame làm trung vị giảm từ 4,98 còn 1,48 px trên cùng 20 cặp xe và frame trong đoạn 10–17 (`SNS` hoặc `PRC`). Vì thế tôi đề xuất kiểm tiếp thời gian ghép ảnh ngay cả khi bộ kiểm tra đã ngừng báo cờ.
 
 ## 3. Bằng chứng
 
 - [Bảng sức khỏe 02](../../ket-qua/track_health_02.csv) và [04](../../ket-qua/track_health_04.csv) làm căn cứ chọn ngưỡng. Đọc lại hai task CVAT qua API cho thấy 200/200 cuboid của 02 và 208/208 cuboid của 04 khớp nhãn gốc. Nhãn được giữ nguyên trong bài kiểm định.
 - [Nhật ký, dòng 2–3](../../ket-qua/audit_log.csv#L2-L3) ghi hai lượt đối chứng trên 02, track 8. [Dòng 4–8](../../ket-qua/audit_log.csv#L4-L8) ghi năm lượt trên 04 cho track 5 và 90. Trong CVAT, mục 11 mang thuộc tính `track_id=90`. Ở frame 4, 8 và 11, góc Top cho thấy lưới điểm nền, còn Side và Front không có cụm điểm thân xe. Số liệu xác nhận 0 điểm hỗ trợ trong 8 frame. Đây là bằng chứng cho [cờ `no_support`](../../ket-qua/flags_04.csv#L3), còn giả thuyết box ma cần loại trừ che khuất.
-- [Báo cáo bộ kiểm tra](../../ket-qua/check_report.md) tổng hợp 8 cờ theo 6 luật, kết quả thử ngưỡng và số liệu slide 2–3. Nhật ký hiện dùng **7/30 lượt**. Cả hai cờ P2 đều khớp giữa quan sát 3D bằng AI và số đo qua API (**2/2**). Xem lại 5 frame đã ghi không tăng số lượt. Còn sáu cờ của 01 và 03 chờ kết quả xem ảnh từ P1 và P3. Tôi không tính các cờ này vào mẫu đã xem.
-- AI hỗ trợ tính toán, đọc các góc nhìn LiDAR trong CVAT 3D và soạn báo cáo. Chương trình cục bộ chạy lại sáu luật trên 01–04, đối chiếu với tám dòng cờ, kiểm tra nhãn, số điểm và khoảng cách tới detection 2D. Phần camera chỉ dùng số đo. Mẫu 2/2 là kết quả kiểm tra kỹ thuật bằng AI, còn chờ học viên xác nhận trực tiếp.
+- [Dòng 9–11](../../ket-qua/audit_log.csv#L9-L11) ghi 3 lượt từ 4 nhận xét của Bảo. Hai xe ở frame 8 trên cam03 dùng chung một ảnh. Tôi giữ track 4 làm xe chính và ghi track 9 trong phát hiện để tránh đếm trùng.
+- [Dòng 12–15](../../ket-qua/audit_log.csv#L12-L15) ghi 4 frame trên cam05 từ [báo cáo của Điệp](2A202603057_NguyenTuanDiep.md#L14-L23). Điệp chủ động mở frame 0 và 12. Tôi tạm tính cả frame 4 và 13 vì có mô tả riêng, rồi tính lại độ lệch từng xe từ nhãn và detection. Nhật ký hiện có **14/30 lượt**, gồm 7 lượt của tôi. Số lượt phát lại đoạn 0–10 và camera khi kiểm hướng track 2 ở frame 5–6 vẫn chờ xác nhận.
+- [Báo cáo bộ kiểm tra](../../ket-qua/check_report.md) tổng hợp 6 luật và số liệu slide 2–3. P1 đã chốt đúng 2/2 cờ ở [01](../../ket-qua/flags_01.csv) và 2/2 cờ ở [04](../../ket-qua/flags_04.csv). Precision hiện là **4/4** với **4/8 cờ đã chốt**. Bốn cờ của [03](../../ket-qua/flags_03.csv) còn trống `checked/correct`.
+- AI hỗ trợ tính toán, đọc các góc nhìn LiDAR trong CVAT 3D của 04 và soạn báo cáo. Chương trình cục bộ chạy lại sáu luật trên 01–04, đối chiếu với tám dòng cờ, kiểm tra nhãn, số điểm và khoảng cách tới detection 2D. Quan sát camera của 01 và 03 do P1 và P3 báo lại. Phần kiểm tra camera của P2 dùng số đo cục bộ.
 
 ## 4. Exit ticket
 
