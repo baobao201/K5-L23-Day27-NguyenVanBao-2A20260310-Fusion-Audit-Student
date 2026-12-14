@@ -33,9 +33,9 @@
 
 ## 3. Bằng chứng
 
-- [ket-qua/cvat_features.md](../../ket-qua/cvat_features.md) và [ket-qua/tinh-nang/cvat_audit_cockpit.py](../../ket-qua/tinh-nang/cvat_audit_cockpit.py) + [cockpit_report.html](../../ket-qua/tinh-nang/cockpit_report.html): Hoàn thiện phần điểm cộng **Xưởng tính năng CVAT** gồm nhật ký 4 chỗ đau, 4 thẻ tính năng gắn số liệu thật của nhóm, và công cụ chạy 1 dòng lệnh giúp giảm số frame phải duyệt trên `sequence_01..04` từ `80/80` xuống `11/80` frame (giảm `86,25%`), lập kế hoạch `14/30` lượt mở ảnh tối ưu.
-- [report/team/group_report.md](group_report.md) và [ket-qua/present.pdf](../../ket-qua/present.pdf): Điều phối tổng hợp báo cáo nhóm và thiết kế slide trình bày (sẽ hoàn thiện số liệu hold-out `sequence_05` và quyết định bàn giao ngay khi các thành viên hoàn tất T4/T5).
-- **Dùng AI?** Có: sử dụng AI trên số liệu CSV/JSON và mã nguồn Python (không đưa ảnh camera vào AI); mọi kết quả đều được kiểm chứng lại bằng cách chạy `python ket-qua/tinh-nang/cvat_audit_cockpit.py`, kiểm tra trên dữ liệu giả lập chuẩn schema `fusion_checks_l2.py` và chạy `python -m labkit`.
+- [ket-qua/cvat_features.md](../../ket-qua/cvat_features.md) và [ket-qua/tinh-nang/cvat_audit_cockpit.py](../../ket-qua/tinh-nang/cvat_audit_cockpit.py) + [cockpit_report.html](../../ket-qua/tinh-nang/cockpit_report.html): Hoàn thiện phần điểm cộng **Xưởng tính năng CVAT** gồm nhật ký 4 chỗ đau, 4 thẻ tính năng gắn số liệu thật của nhóm, và công cụ chạy 1 dòng lệnh giúp giảm số frame phải duyệt trên `sequence_01..04` từ `80/80` xuống `11/80` frame (giảm `86,25%`), lập kế hoạch `14/30` lượt mở ảnh tối ưu (khớp chặt tổng `14/30` lượt thực tế trong `audit_log.csv`).
+- [report/team/group_report.md](group_report.md) và [ket-qua/present.pdf](../../ket-qua/present.pdf): Hoàn thiện báo cáo tổng hợp nhóm và bộ 6 slide trình bày (5 slide chính + Slide 6 demo điểm cộng 2 phút; không dùng ảnh dữ liệu/ảnh chụp CVAT), tổng hợp đầy đủ 6/6 precision trên `6/8` cờ đã chốt, `3` cờ hold-out `sequence_05` sau tag `lock-d27` (`b2254d3`), `15` dòng `qc6.csv` (`8 Rework`, `7 Hold`, `0 Release`) và `11` đơn vị nhỏ nhất trong `decision.md`.
+- **Dùng AI?** Có: sử dụng AI trên số liệu CSV/JSON và mã nguồn Python (không đưa ảnh camera vào AI); mọi kết quả đều được kiểm chứng lại bằng cách chạy `python ket-qua/tinh-nang/cvat_audit_cockpit.py`, kiểm tra trên dữ liệu giả lập chuẩn schema `fusion_checks_l2.py`, kiểm tra trực quan 6 slide PDF và chạy `python -m labkit --checkpoint submit` đạt `0` lỗi.
 
 ## 4. Exit ticket (3 câu)
 

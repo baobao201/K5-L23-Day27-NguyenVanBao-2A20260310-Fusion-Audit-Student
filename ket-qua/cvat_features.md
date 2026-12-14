@@ -93,7 +93,7 @@ python ket-qua/tinh-nang/cvat_audit_cockpit.py --data data --ket-qua ket-qua --o
 | 02 | Lướt **20/20** frame dù sạch (nhóm đã dùng 2 lượt đối chứng ở `audit_log.csv`) | **0/20** frame nghi ngờ (**0** lượt bắt buộc; chỉ đối chứng nếu cần kiểm ngưỡng) | Xác nhận nhanh sequence sạch từ `flags_02.csv` + đèn Xanh |
 | 03 | Lướt tối đa **20/20** frame để tìm 4 cờ (`moving_only`, `yaw_flip`, 2 `implied_speed`) | Mở đúng **3/20** frame (`[0, 6, 12]`), **5** lượt xem ảnh tối ưu | Giảm `85,0%` số frame phải duyệt, đủ 100% cờ |
 | 04 | Lướt tối đa **20/20** frame để soi `track 5` & `track 90` (nhóm đã dùng 5 lượt) | Mở đúng **5/20** frame (`[0, 4, 7, 11, 19]`), **5** lượt xem ảnh tối ưu | Khớp chính xác ngân sách `5` lượt cho `seq04` (`≤ 10`) |
-| **Tổng 01–04** | **80/80 frame** · tối đa **30/30 lượt** nếu mở dàn trải | **11/80 frame** (giảm **86,25%**) · **14/30 lượt** tối ưu (chừa **16/30 lượt** cho `seq05` & đối chứng) | `≤ 3` lượt/track, `≤ 5` lượt/seq |
+| **Tổng 01–04** | **80/80 frame** · tối đa **30/30 lượt** nếu mở dàn trải | **11/80 frame** (giảm **86,25%**) · **14/30 lượt** tối ưu (đối chiếu nhật ký thực tế `audit_log.csv` ghi nhận **14/30 lượt**, chừa **16/30 lượt** cho kiểm chứng bổ sung & `seq05`) | `≤ 3` lượt/track, `≤ 5` lượt/seq |
 
 **Giới hạn đã biết:**
 - Phần *Đèn tín hiệu camera* và *Quét độ trễ* phụ thuộc vào tập `detections_2d.json` và ngưỡng ghép `match_gate_px = 120 px`; trường hợp box ma không có detection gần (như `seq04/track 90`) cần kết hợp `no_support` và 1–3 lượt mở ảnh để loại trừ che khuất.
