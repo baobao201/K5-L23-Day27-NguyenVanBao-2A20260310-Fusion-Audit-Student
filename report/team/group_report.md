@@ -2,9 +2,13 @@
 
 ## 1. Thông tin nhóm
 
-- Tên nhóm: ...
-- Nhánh thực hiện: A / B / C
-- Danh sách thành viên, MSSV và phân công vai: xem [TEAM.md](../../TEAM.md)
+- Tên nhóm: `N04` (SEED = `004`)
+- Lớp / Level: `K5-L23`
+- Nhánh thực hiện: `A` *(cập nhật nếu mở rộng sang nhánh B/C)*
+- Danh sách thành viên, MSSV và phân công vai: xem [TEAM.md](../../TEAM.md) và hướng dẫn chi tiết tại [guidelines/README.md](../../guidelines/README.md)
+  - `101` (`P1`) · Nguyễn Văn Bảo (`@baobao201` · `2A202603104`) — Lead / Trưởng guideline / Người chạy lệnh & Git / Điều phối ([2A202603104_NguyenVanBao.md](2A202603104_NguyenVanBao.md))
+  - `102` (`P2`) · Vũ Duy Khanh (`@o0DzeroK0o` · `2A202603142`) — Trưởng nhật ký (`audit_log.csv`) & `check_report.md` ([2A202603142_VuDuyKhanh.md](2A202603142_VuDuyKhanh.md))
+  - `103` (`P3`) · Nguyễn Tuấn Điệp (`@diepnguyentuan` · `2A202603057`) — Trưởng QC (`qc6.csv`, `decision.md`) & Slide (`present.pdf`) ([2A202603057_NguyenTuanDiep.md](2A202603057_NguyenTuanDiep.md))
 
 ## 2. Tóm tắt ngưỡng và kết quả kiểm định
 
