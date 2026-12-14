@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>CVAT Audit Cockpit · Nhom N04 · Day 27</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; margin: 24px; background: #0f172a; color: #e2e8f0; line-height: 1.45; }
+  h1, h2, h3 { color: #f8fafc; margin-top: 0; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+  .kpi { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px 16px; }
+  .kpi .num { font-size: 28px; font-weight: 700; color: #38bdf8; }
+  .kpi .lbl { font-size: 13px; color: #94a3b8; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 18px; margin-bottom: 18px; }
+  .muted { color: #cbd5e1; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+  th, td { border: 1px solid #334155; padding: 7px 9px; text-align: left; }
+  th { background: #0f172a; color: #cbd5e1; }
+  code { background: #0f172a; padding: 2px 5px; border-radius: 4px; color: #7dd3fc; }
+  .badge { background: #1d4ed8; color: #eff6ff; padding: 2px 7px; border-radius: 999px; font-size: 12px; }
+  .diag { font-weight: 600; color: #fbbf24; }
+  .scroll { overflow-x: auto; }
+  .tl-green { background: #14532d; color: #dcfce7; text-align: center; }
+  .tl-yellow { background: #713f12; color: #fef9c3; text-align: center; }
+  .tl-red { background: #7f1d1d; color: #fee2e2; font-weight: 700; text-align: center; }
+</style>
+</head>
+<body>
+  <h1>CVAT Audit Cockpit &middot; Nhom N04 &middot; Day 27</h1>
+  <p>Nguong khoa: <code>calib_deg=0.5</code>, <code>moving_px=6.0</code>, <code>size_cv=0.05</code>, <code>yaw_jump_deg=120</code>, <code>v_max_car_ms=50</code>, <code>no_support_frames=3</code>.</p>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="num">8</div><div class="lbl">Tong co tren seq 01-04</div></div>
+    <div class="kpi"><div class="num">11/80</div><div class="lbl">Frame can xem (giam 86.2%)</div></div>
+    <div class="kpi"><div class="num">14/30</div><div class="lbl">Luot toi uu xac nhan du 8 co</div></div>
+    <div class="kpi"><div class="num">7/30</div><div class="lbl">Luot da ghi trong audit_log.csv</div></div>
+  </div>
+
+  <section class="card">
+    <h2>1. Bo dinh tuyen luot mo anh (Audit Budget Router)</h2>
+    <table>
+      <thead><tr><th>Sequence</th><th>Co</th><th>Frame bi co</th><th>Frame can mo (sau dinh tuyen)</th><th>Luot toi uu</th><th>Da ghi audit_log</th></tr></thead>
+      <tbody><tr><td><code>sequence_01</code></td><td>2</td><td>12/20</td><td><strong>3/20</strong> (8, 10, 19)</td><td><strong>4</strong></td><td>0</td></tr><tr><td><code>sequence_02</code></td><td>0</td><td>0/20</td><td><strong>0/20</strong> (—)</td><td><strong>0</strong></td><td>2</td></tr><tr><td><code>sequence_03</code></td><td>4</td><td>12/20</td><td><strong>3/20</strong> (0, 6, 12)</td><td><strong>5</strong></td><td>0</td></tr><tr><td><code>sequence_04</code></td><td>2</td><td>20/20</td><td><strong>5/20</strong> (0, 4, 7, 11, 19)</td><td><strong>5</strong></td><td>5</td></tr></tbody>
+    </table>
+    <h3 style="margin-top:16px">Danh sach 14 luot de xuat uu tien (tuan thu &le; 3/track, &le; 10/seq, &le; 30 tong)</h3>
+    <table>
+      <thead><tr><th>#</th><th>Seq</th><th>Frame</th><th>Track</th><th>Cam</th><th>Luat</th><th>Ly do dinh tuyen</th></tr></thead>
+      <tbody><tr><td>1</td><td><code>sequence_01</code></td><td>8</td><td><code>6</code></td><td><code>cam03</code></td><td><span class='badge'>calib_step</span></td><td>Xe do doi chung calib_step tai frame bat dau 8</td></tr><tr><td>2</td><td><code>sequence_01</code></td><td>8</td><td><code>7</code></td><td><code>cam03</code></td><td><span class='badge'>calib_step</span></td><td>Xe chay doi chung calib_step tai frame 8 de tach calib vs dong bo</td></tr><tr><td>3</td><td><code>sequence_01</code></td><td>10</td><td><code>3</code></td><td><code>cam01</code></td><td><span class='badge'>size_drift</span></td><td>Kiem tra dau doan size_drift (frame 10)</td></tr><tr><td>4</td><td><code>sequence_03</code></td><td>0</td><td><code>3</code></td><td><code>cam05</code></td><td><span class='badge'>moving_only</span></td><td>Xe do doi chung moving_only tai frame bat dau 0</td></tr><tr><td>5</td><td><code>sequence_03</code></td><td>0</td><td><code>9</code></td><td><code>cam05</code></td><td><span class='badge'>moving_only</span></td><td>Xe chay doi chung moving_only tai frame 0 de tach calib vs dong bo</td></tr><tr><td>6</td><td><code>sequence_03</code></td><td>6</td><td><code>2</code></td><td><code>cam01</code></td><td><span class='badge'>yaw_flip</span></td><td>Kiem tra huong dau xe ngay tai frame lat yaw (6)</td></tr><tr><td>7</td><td><code>sequence_03</code></td><td>12</td><td><code>4</code></td><td><code>cam01</code></td><td><span class='badge'>implied_speed</span></td><td>Phan biet ID swap vs dat nham tam ngay sau buoc nhay (frame 12)</td></tr><tr><td>8</td><td><code>sequence_03</code></td><td>12</td><td><code>6</code></td><td><code>cam01</code></td><td><span class='badge'>implied_speed</span></td><td>Phan biet ID swap vs dat nham tam ngay sau buoc nhay (frame 12)</td></tr><tr><td>9</td><td><code>sequence_04</code></td><td>0</td><td><code>5</code></td><td><code>cam01</code></td><td><span class='badge'>size_plausible</span></td><td>Kiem tra dau doan size_plausible (frame 0)</td></tr><tr><td>10</td><td><code>sequence_04</code></td><td>4</td><td><code>90</code></td><td><code>cam01</code></td><td><span class='badge'>no_support</span></td><td>Kiem tra thieu diem LiDAR khi track moi xuat hien (frame 4)</td></tr><tr><td>11</td><td><code>sequence_01</code></td><td>19</td><td><code>3</code></td><td><code>cam01</code></td><td><span class='badge'>size_drift</span></td><td>Xac nhan size_drift keo dai den cuoi doan (frame 19)</td></tr><tr><td>12</td><td><code>sequence_04</code></td><td>7</td><td><code>90</code></td><td><code>cam05</code></td><td><span class='badge'>no_support</span></td><td>Doi goc cam05 giua doan (frame 7) de loai tru che khuat</td></tr><tr><td>13</td><td><code>sequence_04</code></td><td>11</td><td><code>90</code></td><td><code>cam01</code></td><td><span class='badge'>no_support</span></td><td>Kiem tra frame cuoi truoc khi track bien mat (11)</td></tr><tr><td>14</td><td><code>sequence_04</code></td><td>19</td><td><code>5</code></td><td><code>cam01</code></td><td><span class='badge'>size_plausible</span></td><td>Xac nhan size_plausible keo dai den cuoi doan (frame 19)</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class='card muted'><h2>2. Den tin hieu Camera &amp; Bac si Xe do / Xe chay</h2><p>Chua truyen thu muc <code>data/sequence_01..04</code> tren may nay, nen chi hien thi ke hoach luot mo anh tu <code>ket-qua/</code>. Khi chay cung <code>--data data</code> tren may co du lieu giai nen, luoi 20 frame &times; 3 camera va quet do tre f+2 se tu dong hien thi tai day.</p></section>
+  
+</body>
+</html>
