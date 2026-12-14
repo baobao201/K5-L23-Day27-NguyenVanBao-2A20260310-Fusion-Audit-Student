@@ -21,6 +21,7 @@ Khi lập QC, tôi sẽ không coi cờ `moving_only` kết thúc ở frame 9 l�
 - Tôi đã mở job seq03 trong CVAT; nháp QC chỉ lưu cục bộ trong `local/` và không phải phiếu QC nộp. Sau khi kiểm tiếp và có hold-out, tôi hoàn thiện `ket-qua/qc6.csv` cùng `ket-qua/decision.md`.
 - Quan sát trực tiếp của tôi xác nhận hướng cuboid track 2 đổi ở frame 5→6. Chưa ghi lượt này vào `audit_log.csv` vì chưa xác định camera đã mở; P2 cần bổ sung đúng camera, `reason` và `finding` trước khi P1 chốt `checked/correct` trong `flags_03.csv`.
 - Tôi đã chủ động mở frame 0 và frame 12 để kiểm seq03/cam05. P2 đã ghi tạm bốn lượt cam05 (frame 0, 4, 12, 13) vào `audit_log.csv` và báo 14/30 lượt toàn nhóm ở commit `fd07c43`; lượt phát qua đoạn 0–10 vẫn cần đối soát, nên chưa xem con số này là quỹ cuối. P1 đã đối chiếu báo cáo và đánh dấu cờ `moving_only` là đúng ở commit `dc72ec0`. Hai cờ `implied_speed` của track 4 và 6 chưa được tôi kiểm trên CVAT.
+- Cần đồng bộ báo cáo bộ kiểm tra của P2: `flags_03.csv` đã ghi `moving_only=yes/yes`, nhưng bảng precision hiện vẫn chưa tính cờ này; nếu các cờ khác không đổi, số cờ đã chốt là 5/8 và precision 5/5. Tôi không sửa trực tiếp `check_report.md` vì P2 sở hữu tệp đó.
 
 ## 4. Exit ticket
 
