@@ -1,22 +1,22 @@
 # Báo cáo bộ kiểm tra Camera–LiDAR · Day 27
 
-**N04 · Nhánh A · 41 track · 8 cờ · 14/30 lượt đã ghi.** P1 đã chốt đúng cả 4 cờ của 01 và 04. Sequence 02 không phát cờ. Cả 4 cờ của 03 đang chờ kết luận. Số lượt của 03 còn phải đối chiếu với đoạn phát lại trên cam05 (mục 5).
+**N04 · Nhánh A · 41 track · 8 cờ · 14/30 lượt đã ghi.** P1 đã xác nhận 6 cờ đúng, mỗi sequence 01, 03 và 04 có 2 cờ đã chốt. Sequence 02 không phát cờ. Hai cờ tốc độ của 03 còn chờ kiểm. Số lượt phát lại trên cam05 còn phải đối chiếu (mục 5).
 
 ## 1. Bảng đúng/sai theo luật
 
 | Luật | Sequence | Cờ báo | Đã xem và chốt | Đúng | Sai | Precision (đúng/đã xem) | Vị trí và trạng thái |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
 | calib_step | [01](flags_01.csv#L2) | 1 | 1 | 1 | 0 | 1/1 | cam03, frame 8–19, P1 xác nhận |
-| moving_only | [03](flags_03.csv#L2) | 1 | 0 | 0 | 0 | — | cam05, frame 0–9, có quan sát của P3 |
+| moving_only | [03](flags_03.csv#L2) | 1 | 1 | 1 | 0 | 1/1 | cam05, frame 0–9, P1 xác nhận sau khi đối chiếu P2 và P3 |
 | size_plausible | [04](flags_04.csv#L2) | 1 | 1 | 1 | 0 | 1/1 | Track 5, frame 0–19, P1 xác nhận |
-| size_drift | [01](flags_01.csv#L3), [03](flags_03.csv#L3) | 2 | 1 | 1 | 0 | 1/1 | Đã chốt 01/3, frame 10–19. Chờ 03/2, frame 6–9 (`yaw_flip`) |
+| size_drift | [01](flags_01.csv#L3), [03](flags_03.csv#L3) | 2 | 2 | 2 | 0 | 2/2 | Đã chốt 01/3, frame 10–19 và 03/2, frame 6–9 (`yaw_flip`) |
 | implied_speed | [03](flags_03.csv#L4-L5) | 2 | 0 | 0 | 0 | — | Track 4 và 6, frame 11 → 12, P3 chưa kiểm ảnh |
 | no_support | [04](flags_04.csv#L3) | 1 | 1 | 1 | 0 | 1/1 | Track 90, frame 4–11, P1 xác nhận thiếu điểm |
-| **Tổng** | **01–04** | **8** | **4** | **4** | **0** | **4/4** | **Đã chốt 4/8 cờ** |
+| **Tổng** | **01–04** | **8** | **6** | **6** | **0** | **6/6** | **Đã chốt 6/8 cờ** |
 
 **Cách tính.** Mẫu số chỉ gồm các dòng có `checked=yes` và `correct=yes|no` trong tệp cờ của P1. Mỗi cờ tính một lần dù xem nhiều frame. Dấu — nghĩa là chưa có mẫu đã chốt. [Hàm `size_drift()`](../scripts/fusion_checks_l2.py) sinh cả `size_drift` và `yaw_flip`. Hai ID nghi đổi chỗ là hai cờ riêng. Mỗi luật có dưới 3 cờ nên nhóm cần kiểm đủ cả 8.
 
-**Nguồn đối chiếu.** [P1](../report/team/2A202603104_NguyenVanBao.md#L36-L41) xác nhận 01 trên CVAT và 04 dựa trên bằng chứng của P2. Với 04, AI đối chiếu cuboid và điểm LiDAR ở góc Top, Side và Front trong CVAT 2.85. Chương trình cục bộ tính số đo camera từ nhãn và detection 2D. Kết quả 4/4 phản ánh trạng thái các tệp cờ, không chứng minh học viên đã tự xem lại từng ảnh của 04. Chạy lại sáu luật trong bộ nhớ với [ngưỡng nhóm](thresholds.yaml) cho 2, 0, 4, 2 cờ theo thứ tự 01–04, khớp 8 dòng gốc trước khi điền kết quả duyệt.
+**Nguồn đối chiếu.** [P1](../report/team/2A202603104_NguyenVanBao.md#L36-L41) xác nhận 01 trên CVAT và 04 dựa trên bằng chứng của P2. Với 04, AI đối chiếu cuboid và điểm LiDAR ở góc Top, Side và Front trong CVAT 2.85. Chương trình cục bộ tính số đo camera từ nhãn và detection 2D. P1 cũng đã duyệt [cờ đồng bộ của 03](flags_03.csv#L2) sau khi đối chiếu với [quan sát của P3](../report/team/2A202603057_NguyenTuanDiep.md#L14) và nhật ký. Việc duyệt dựa trên bằng chứng P2 cung cấp cho 04 chưa xác nhận học viên đã tự xem lại từng ảnh. Chạy lại sáu luật trong bộ nhớ với [ngưỡng nhóm](thresholds.yaml) cho 2, 0, 4, 2 cờ theo thứ tự 01–04, khớp 8 dòng gốc trước khi điền kết quả duyệt.
 
 ## 2. Bằng chứng từ hai task của P2
 
@@ -55,8 +55,10 @@ v_max_car_ms: 50  # lý do: 16 xe chạy có tốc độ trung vị 6,77–13,36
 ```
 
 - **01, track 3, frame 10–19.** [P1 xác nhận trôi kích thước](audit_log.csv#L10-L11) trên cam01 (`LBL`). Chiều dài tăng từ 4,35 lên 5,44 m ở frame 10 trong khi cụm điểm vẫn trải 4,35 m. Mức tăng 25% vượt ngưỡng 10% (2 × 0,05) so với trung vị ba frame đầu.
-- **03, track 2, frame 6–9.** Nghi lật hướng (`LBL`). Yaw đổi từ −180° sang 0° ở frame 6 rồi về −180° ở frame 10. [P3 thấy mũi tên đổi hướng](../report/team/2A202603057_NguyenTuanDiep.md#L12) khi bật `Cuboid orientation`. Còn thiếu camera đã mở và đối chiếu mũi tên với đầu xe thực.
+- **03, track 2, frame 6–9.** [P3 xác nhận lật hướng](../report/team/2A202603057_NguyenTuanDiep.md#L12) (`LBL`) khi bật `Cuboid orientation`. Giữa frame 5 và 6, tâm chỉ dịch 0,111 m trên mặt phẳng ngang, chiều dài và rộng giữ nguyên 4,29 × 1,87 m. Yaw đổi từ −180° sang 0° ở frame 6 rồi về −180° ở frame 10. Hai mốc 5 và 10 là căn cứ kiểm lại hướng. Ảnh mô phỏng chưa đủ để tự xác định đầu xe. P1 đã chốt [cờ này](flags_03.csv#L3) theo kết quả đối chiếu của P3.
 - **03, track 4 và 6.** Từ frame 11 sang 12, track 4 nhảy 8,45 m và track 6 nhảy 8,44 m trong 0,1 s. Nếu ghép chéo, hai khoảng cách chỉ còn 0,10 và 0,06 m. Nghi đổi ID (`LBL`). Tốc độ trung vị cả track 0,55 và 0,45 m/s che mất bước nhảy này.
+
+**Đối chiếu hai cờ tốc độ bằng dữ liệu số.** Ở frame 12, track 4 có đúng kích thước của track 6 ở frame 11 và ngược lại. Hai hộp vẫn có lần lượt 375 và 365 điểm LiDAR sau lọc nền. Trên [cam05, frame 12 đã ghi](audit_log.csv#L14), độ lệch tâm chỉ 0,65 và 3,00 px. Cả vị trí lẫn kích thước đều ủng hộ giả thuyết đổi ID. P3 có thể xem lại ảnh này, lưu ý hộp track 6 bị cắt ở mép trái. Các số đo trên do P2 tính, chưa có kết luận xem ảnh của P3 cho hai ID.
 
 ## 4. Calibration và đồng bộ · Slide 3
 
@@ -75,7 +77,7 @@ Xe chạy có `speed_ms > 1` m/s. Mỗi ô ghi **xe đỗ / xe chạy** (px). V�
 
 **Đồng bộ, 03/cam05.** Trong frame 0–9, xe đỗ track 3 lệch 1,65 px, xe chạy track 7 lệch 10,87 px. Luật lấy hiệu chạy trừ đỗ ở từng frame rồi lấy trung vị của 10 hiệu. Kết quả là 9,67 px, làm tròn thành [9,7 px](flags_03.csv#L2). Cả 10 hiệu đều vượt 6 px. Sau frame 9, trung vị của hiệu giảm còn 2,42 px. Ưu tiên kiểm đồng hồ và ghép thời gian (`SNS` hoặc `PRC`).
 
-**Quan sát của P3.** [Trên cam05](audit_log.csv#L12-L15), P3 thấy xe chạy tụt sau viền ở frame 4 và 12. Đối chiếu bằng số đo ở frame 4, xe đỗ track 3 lệch 0,97 px còn xe chạy track 7 lệch 11,11 px. Tại frame 12, track 3 lệch 6,09 px và track 7 lệch 5,21 px. Đến frame 13, track 3 chỉ còn lệch 0,54 px. Frame 12 riêng lẻ không tách được hai nhóm. P1 vẫn cần đối chiếu trước khi chốt cờ.
+**Quan sát của P3.** [Trên cam05](audit_log.csv#L12-L15), P3 thấy xe chạy tụt sau viền ở frame 4 và 12. Đối chiếu bằng số đo ở frame 4, xe đỗ track 3 lệch 0,97 px còn xe chạy track 7 lệch 11,11 px. Tại frame 12, track 3 lệch 6,09 px và track 7 lệch 5,21 px. Đến frame 13, track 3 chỉ còn lệch 0,54 px. Frame 12 riêng lẻ không tách được hai nhóm. P1 đã đánh dấu `checked=yes`, `correct=yes` cho đoạn 0–9. Cần đối chiếu timestamp để phân biệt lỗi đồng hồ cảm biến với lỗi ghép dữ liệu.
 
 **Cờ dừng ở frame 9, dấu hiệu lệch thời gian còn sau đó.** Giữ cố định các cặp track chạy × frame có hình chiếu hợp lệ ở cả ba cách ghép. So detection tại frame f với hình chiếu của nhãn tại f, f+1 và f+2. Trên cam05, trung vị giảm từ 11,59 xuống 6,67 rồi 1,69 px trong đoạn 0–9 (33 cặp), từ 4,98 xuống 3,03 rồi 1,48 px trong đoạn 10–17 (20 cặp). Ghép f+2 tốt nhất ở 52/53 cặp. Nếu loại 5 cặp mà detection gần nhất thay đổi khi dịch nhãn, f+2 vẫn tốt nhất ở 47/48 cặp. Kết quả gợi ý lệch khoảng 0,2 s. Không kết luận đã hết lỗi từ frame 10. Hai frame cuối thiếu nhãn f+2 để thử.
 
@@ -95,7 +97,7 @@ Mỗi bộ `sequence, frame, camera` mới chiếm một dòng theo [quy định
 
 - [P3 xác nhận mở riêng frame 0 và 12](../report/team/2A202603057_NguyenTuanDiep.md#L22-L23). Để tránh bỏ sót, nhật ký tạm tính thêm [frame 4 và frame ngay sau 12](../report/team/2A202603057_NguyenTuanDiep.md#L14) vì P3 có mô tả cụ thể. Các số px trong bốn dòng này do P2 tính từ dữ liệu số.
 - P3 cũng cho phát đoạn 0–10 trên cam05. Cần xác định các frame thực sự hiển thị và cách tính lượt phát lại. Nếu cả đoạn đều tính, 11 ảnh cộng frame 12 và 13 là **13 lượt trên 03**, vượt trần 10. Chín frame còn lại trong đoạn chưa có thông tin riêng để ghi. Tạm dừng mở ảnh mới của 03 đến khi đối soát xong.
-- Chưa ghi riêng lượt xem hướng track 2 ở frame 5–6 vì chưa biết camera. Hai cờ đổi ID ở frame 11 → 12 vẫn chờ kiểm. Không suy ra lượt đã xem từ kế hoạch của công cụ P4.
+- P3 đã xác nhận hướng cuboid đổi ở frame 5–6, nhưng [chưa xác định camera](../report/team/2A202603057_NguyenTuanDiep.md#L22). Chỉ tính thêm lượt nếu đã mở ảnh camera mới. Không cộng lượt cho riêng thao tác xem hướng 3D. Hai cờ đổi ID ở frame 11 → 12 vẫn chờ kiểm. Không suy ra lượt đã xem từ kế hoạch của công cụ P4.
 
 **Hold-out.** Dự kiến dành 5–8 lượt cho 05 sau khi P1 khóa ngưỡng và đối soát quỹ. P2 chỉ bổ sung những lượt thực tế do P1 hoặc P4 cung cấp đủ 7 trường.
 
@@ -108,6 +110,6 @@ Mỗi bộ `sequence, frame, camera` mới chiếm một dòng theo [quy định
 | Cờ đúng đã chốt | 04, track 5, cam01, frame 0 và 19. Chiều dài hộp 9,50 m so với cụm điểm 4,77 m. Độ rộng chiếu / detection lần lượt 155,44 / 109,40 px và 155,95 / 110,90 px. | Hộp quá dài suốt frame 0–19 (`LBL`). |
 | Nghi báo sai khi thử 1 px | 02, cam01, frame 0–3. Chênh lệch xe chạy và xe đỗ 1,36 px. Riêng track 8, độ lệch tăng từ 3,64 lên 48,20 px khi dịch nhãn +2 frame (4 cặp). | Ghép cùng frame tốt nhất cả 4 lần. Giữ 6 px. |
 
-Dùng bảng mục 1 cho slide 2. **Precision 4/4 trên 4/8 cờ đã chốt.** Chưa có cờ sai chính thức. Ghi rõ ví dụ 1 px là thử nghiệm riêng. Nếu 03 có cờ sai được xác nhận, thay ví dụ thử bằng cờ đó và cập nhật mẫu số.
+Dùng bảng mục 1 cho slide 2. **Precision 6/6 trên 6/8 cờ đã chốt.** Chưa có cờ sai chính thức. Ghi rõ ví dụ 1 px là thử nghiệm riêng. Nếu 03 có cờ sai được xác nhận, thay ví dụ thử bằng cờ đó và cập nhật mẫu số.
 
-**Slide 3 · Calibration và đồng bộ.** Dùng bảng ba camera ở mục 4. Ở 01/cam03 từ frame 8, xe đỗ và xe chạy cùng lệch 18,78 và 20,41 px. Ở 03/cam05 trong frame 0–9, xe đỗ lệch 2,06 px còn xe chạy lệch 12,62 px. Cờ thứ hai chưa chốt nguyên nhân.
+**Slide 3 · Calibration và đồng bộ.** Dùng bảng ba camera ở mục 4. Ở 01/cam03 từ frame 8, xe đỗ và xe chạy cùng lệch 18,78 và 20,41 px. Ở 03/cam05 trong frame 0–9, xe đỗ lệch 2,06 px còn xe chạy lệch 12,62 px. P1 đã xác nhận cả hai cờ. Với cam05, nguyên nhân cụ thể còn chờ đối chiếu timestamp.
