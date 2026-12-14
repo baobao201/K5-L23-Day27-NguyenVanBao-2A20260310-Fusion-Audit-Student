@@ -5,7 +5,7 @@
 - **MSSV:** `2A202603057`
 - **ID nội bộ:** `103` · **Bí danh (`reviewer`):** `P3`
 - **Mã nhóm:** `N04` · **SEED:** `004`
-- **Vai trò:** **Trưởng QC (`qc6.csv`, `decision.md`) · Thiết kế 5 Slide (`present.pdf`)** *(+ tùy chọn điểm cộng `cvat_features.md`)*
+- **Vai trò:** **Trưởng QC (`qc6.csv`, `decision.md`)** *(phần thiết kế Slide `present.pdf` và điểm cộng `cvat_features.md` đã chuyển sang cho Kiên `104` để bạn tập trung sâu vào `seq03` và QC 6)*
 - **Máy CVAT phụ trách:** `sequence_03`
 
 ---
@@ -14,11 +14,9 @@
 
 1. `ket-qua/qc6.csv` — Phiếu QC 6 (đủ các dòng `camera × sequence` cho `sequence_01..05 × cam01/03/05`).
 2. `ket-qua/decision.md` — Quyết định bàn giao theo đơn vị nhỏ nhất (`Release / Hold / Rework`), có con số & điều kiện rõ ràng.
-3. `ket-qua/present.pdf` — 5 slide trình bày (tuyệt đối **không dán ảnh dữ liệu / ảnh chụp CVAT**).
-4. `report/team/2A202603057_NguyenTuanDiep.md` — Báo cáo cá nhân + 3 câu Exit ticket.
-5. *(Tùy chọn cộng tối đa +10đ nếu xong sớm trước phút 115)*: `ket-qua/cvat_features.md` và mã nguồn trong `ket-qua/tinh-nang/`.
+3. `report/team/2A202603057_NguyenTuanDiep.md` — Báo cáo cá nhân + 3 câu Exit ticket.
 
-> **Không sửa trực tiếp** `TEAM.md`, `thresholds.yaml`, `flags_01..04.csv` (của Bảo `101`) và `audit_log.csv`, `check_report.md` (của Khanh `102`).
+> **Không sửa trực tiếp** `TEAM.md`, `thresholds.yaml`, `flags_01..04.csv` (của Bảo `101`), `audit_log.csv`, `check_report.md` (của Khanh `102`), và `group_report.md`, `present.pdf`, `cvat_features.md` (của Kiên `104`).
 
 ---
 
@@ -151,51 +149,35 @@ git pull --rebase origin main
 - `condition`: **Mọi dòng `Hold` hoặc `Rework` BẮT BUỘC có `condition` không được để trống!** (Ví dụ: *"Hiệu chỉnh lại ngoại tham số cam03 từ frame 8 và kiểm chứng độ lệch xe đỗ < 0.5 deg"*).
 - **Đơn vị nhỏ nhất đúng** trong `ket-qua/decision.md`: Ghi rõ *"Rework cam03 từ frame 8 (lệch 14 px)"* tốt hơn là *"Hold cả sequence 02"*. Mỗi nhận định phải có **ít nhất 1 con số**.
 
-### Bước 2 (Phút 110–122): Dựng 5 Slide & xuất `ket-qua/present.pdf` (10đ rubric)
-Dựng bằng PowerPoint / Google Slides / Canva (mỗi kết luận gắn 1 con số, **TUYỆT ĐỐI KHÔNG dán ảnh camera hay ảnh chụp CVAT**, chỉ dùng bảng, biểu đồ, sơ đồ):
-1. **Slide 1 (Bảo trình bày):** 6 ngưỡng trong `thresholds.yaml` và lý do từ phân bố `track_health_01..04.csv`.
-2. **Slide 2 (Khanh trình bày):** 1 cờ đúng + 1 cờ sai kèm số liệu + bảng Precision `đúng/đã xem`.
-3. **Slide 3 (Khanh trình bày):** Phân biệt Calibration vs Đồng bộ thời gian (bảng số px xe đỗ vs xe chạy).
-4. **Slide 4 (Bảo trình bày):** Kết quả hold-out `sequence_05` (`flags_holdout.csv` chạy 1 lần sau `lock-d27`).
-5. **Slide 5 (Điệp trình bày):** Bảng Quyết định bàn giao (`Release / Hold / Rework`) theo đơn vị nhỏ nhất + Điều kiện mở khóa.
+### Bước 2 (Phút 110–115): Gửi bảng Quyết định (Slide 5) cho Kiên (`104`)
+Gửi tóm tắt bảng `qc6.csv` & `decision.md` (đơn vị nhỏ nhất + con số + điều kiện mở khóa) cho **Kiên (`104`)** để Kiên đưa vào **Slide 5** của `ket-qua/present.pdf` và Mục 4 của `report/team/group_report.md`.
 
-Xuất file PDF lưu đúng tên: **`ket-qua/present.pdf`**.
-
-### Bước 3 (Phút 122–128): Viết báo cáo cá nhân & Push
+### Bước 3 (Phút 115–128): Viết báo cáo cá nhân & Push
 
 ```powershell
 Copy-Item report\team\MSSV_HoTen.md report\team\2A202603057_NguyenTuanDiep.md
 ```
 
 Điền đầy đủ 4 mục (**xóa hết `HoVaTen-MSSV` và mọi dấu `...`**):
-- **Mục 1:** Họ tên `Nguyễn Tuấn Điệp`, MSSV `2A202603057`, Email cá nhân, Bí danh `P3 (ID 103) — Trưởng QC & Thiết kế Slide`.
+- **Mục 1:** Họ tên `Nguyễn Tuấn Điệp`, MSSV `2A202603057`, Email cá nhân, Bí danh `P3 (ID 103) — Trưởng QC`.
 - **Mục 2:** Ngưỡng đề xuất (`calib_min_frames`/`moving_px`/`no_support_frames`), 1 cờ đã xem trên `sequence_03`, 1 lần đổi ý, dấu hiệu tin nhất tách calib vs sync.
-- **Mục 3:** `ket-qua/qc6.csv`, `ket-qua/decision.md`, `ket-qua/present.pdf`.
+- **Mục 3:** `ket-qua/qc6.csv`, `ket-qua/decision.md`.
 - **Mục 4:** Trả lời đầy đủ **3 câu Exit ticket** (5 điểm rubric!).
 
 Commit & push đúng phút 128:
 
 ```powershell
-git add ket-qua/qc6.csv ket-qua/decision.md ket-qua/present.pdf report/team/2A202603057_NguyenTuanDiep.md
-git commit -m "T5: chot qc6, decision, present.pdf va bao cao ca nhan 2A202603057"
+git add ket-qua/qc6.csv ket-qua/decision.md report/team/2A202603057_NguyenTuanDiep.md
+git commit -m "T5: chot qc6, decision va bao cao ca nhan 2A202603057"
 git pull --rebase origin main
 git push origin main
 ```
 
-Báo ngay cho Bảo: *"Điệp đã push xong `qc6.csv`, `decision.md`, `present.pdf` và báo cáo cá nhân!"*
-
----
-
-## Phần Tùy chọn (+10 điểm cộng · chỉ làm khi phần chính xong sớm)
-
-Nếu hoàn thiện `qc6.csv` & `decision.md` trước phút 110:
-1. Copy mẫu: `Copy-Item templates\cvat_features.md ket-qua\cvat_features.md`.
-2. Ghi ≥ 3 thẻ tính năng gắn với lỗi thật / chỗ đau thật khi dùng CVAT (xem [ngay-27/nang-cao-cvat.md](../ngay-27/nang-cao-cvat.md)).
-3. Chọn 1 thẻ dễ làm nhanh (như ⭐ **Đèn tín hiệu camera** hoặc ⭐ **Khóa kích thước**), đặt script vào `ket-qua/tinh-nang/` chạy được trên `sequence_01..04` bằng ≤ 5 dòng lệnh và ghi số đo trước/sau.
+Báo ngay cho Bảo & Kiên: *"Điệp đã push xong `qc6.csv`, `decision.md` và báo cáo cá nhân!"*
 
 ---
 
 ## Chặng T6 · Trình bày & Nộp LMS (Phút 135–180)
 
-1. **Trình bày (phần của bạn ~2 phút):** Trình bày **Slide 5** (Quyết định bàn giao theo đơn vị nhỏ nhất & Điều kiện) và demo 2 phút phần điểm cộng (nếu có làm), sẵn sàng mở CVAT local `D27-N04-seq03` nếu Coach hỏi.
+1. **Trình bày (phần của bạn ~1,5–2 phút):** Trình bày **Slide 5** (Quyết định bàn giao theo đơn vị nhỏ nhất & Điều kiện), sẵn sàng mở CVAT local `D27-N04-seq03` nếu Coach hỏi.
 2. **Nộp LMS:** Tự đăng nhập LMS cá nhân và nộp URL fork công khai của nhóm trước hạn `GMT+7`.

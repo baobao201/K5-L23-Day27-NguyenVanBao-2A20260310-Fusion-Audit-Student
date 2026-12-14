@@ -16,7 +16,7 @@
 2. `ket-qua/check_report.md` — Bảng Precision (`đúng/đã xem`) + phân biệt Calibration vs Đồng bộ (kèm số px xe đỗ / xe chạy).
 3. `report/team/2A202603142_VuDuyKhanh.md` — Báo cáo cá nhân + 3 câu Exit ticket.
 
-> **Không sửa trực tiếp** `TEAM.md`, `thresholds.yaml`, `flags_01..04.csv` (của Bảo `101`) và `qc6.csv`, `decision.md`, `present.pdf` (của Điệp `103`).
+> **Không sửa trực tiếp** `TEAM.md`, `thresholds.yaml`, `flags_01..04.csv` (của Bảo `101`), `qc6.csv`, `decision.md` (của Điệp `103`), và `group_report.md`, `present.pdf`, `cvat_features.md` (của Kiên `104`).
 
 ---
 
@@ -109,7 +109,7 @@ git pull --rebase origin main
      - Mỗi `seq`: **≤ 10 lượt**.
    - **Mọi dòng phải đủ 7 cột không bỏ trống:**
      `seq,frame,track_id,cam,reviewer,reason,finding`
-     - `reviewer`: ghi `P1` (Bảo), `P2` (Khanh), `P3` (Điệp).
+     - `reviewer`: ghi `P1` (Bảo), `P2` (Khanh), `P3` (Điệp), `P4` (Kiên).
      - Ví dụ 1 dòng chuẩn:
        `sequence_02,8,12,cam03,P2,"xac nhan co calib_step","hinh chieu lech phai ~14 px o ca xe do va xe chay"`
    - *(Mẹo: xem lại cùng bộ `(seq, frame, cam)` đã mở trước đó KHÔNG tốn thêm lượt.)*
@@ -153,8 +153,8 @@ Báo ngay cho Bảo: *"Đã push `audit_log.csv` và `check_report.md`, Bảo pu
 
 - **MỐC CỨNG PHÚT 128:** Push toàn bộ file của bạn để Bảo chạy `--checkpoint submit` lúc phút 128–135!
 
-### Bước 1 (Phút 95–110): Gửi số liệu cho Điệp (`103`) làm Slide 2 & Slide 3
-Gửi tin nhắn tóm tắt có con số cụ thể từ `check_report.md` và `audit_log.csv`:
+### Bước 1 (Phút 95–110): Gửi số liệu cho Kiên (`104`) làm Slide 2 & Slide 3
+Gửi tin nhắn tóm tắt có con số cụ thể từ `check_report.md` và `audit_log.csv` cho **Kiên (`104`)** để ghép vào `ket-qua/present.pdf` và `report/team/group_report.md`:
 - **Slide 2:** Chọn **1 cờ đúng** (seq/track/cam/frame + số đo + kết luận) và **1 cờ sai** (seq/track/cam/frame + số đo + vì sao sai) + bảng Precision `đúng/đã xem`.
 - **Slide 3:** Bảng so sánh **Calibration vs Đồng bộ** (xe đỗ lệch bao nhiêu px vs xe chạy lệch bao nhiêu px, tại cam nào, từ frame nào).
 

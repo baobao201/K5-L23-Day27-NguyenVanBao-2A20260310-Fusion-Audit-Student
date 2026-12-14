@@ -5,7 +5,7 @@
 - **MSSV:** `2A202603104`
 - **ID nội bộ:** `101` · **Bí danh (`reviewer`):** `P1`
 - **Mã nhóm:** `N04` · **SEED:** `004`
-- **Vai trò:** **Lead · Trưởng guideline · Người chạy lệnh & Git · Điều phối**
+- **Vai trò:** **Lead · Trưởng guideline · Người chạy lệnh & Git**
 - **Máy CVAT phụ trách:** `sequence_01` (T1 & T3) và `sequence_05` (T4 hold-out)
 
 ---
@@ -17,10 +17,9 @@
 3. `ket-qua/thresholds.yaml`
 4. `ket-qua/flags_01.csv`, `ket-qua/flags_02.csv`, `ket-qua/flags_03.csv`, `ket-qua/flags_04.csv`
 5. `ket-qua/flags_holdout.csv`
-6. `report/team/group_report.md`
-7. `report/team/2A202603104_NguyenVanBao.md` *(báo cáo cá nhân + 3 câu Exit ticket)*
+6. `report/team/2A202603104_NguyenVanBao.md` *(báo cáo cá nhân + 3 câu Exit ticket)*
 
-> **Không sửa trực tiếp** `ket-qua/audit_log.csv`, `ket-qua/check_report.md` (của Khanh `102`) và `ket-qua/qc6.csv`, `ket-qua/decision.md`, `ket-qua/present.pdf` (của Điệp `103`).
+> **Không sửa trực tiếp** `ket-qua/audit_log.csv`, `ket-qua/check_report.md` (của Khanh `102`), `ket-qua/qc6.csv`, `ket-qua/decision.md` (của Điệp `103`), và `report/team/group_report.md`, `ket-qua/present.pdf`, `ket-qua/cvat_features.md` (của Kiên `104`).
 
 ---
 
@@ -28,8 +27,8 @@
 
 1. **Kiểm tra repo GitHub:**
    - Đảm bảo repo đang ở chế độ **Public**.
-   - Mời collaborator: `@o0DzeroK0o` (Khanh) và `@diepnguyentuan` (Điệp) quyền **Write**.
-   - Coach đã xác nhận nhóm 3 thành viên và tên repo hiện tại `K5-L23-Day27-NguyenVanBao-2A20260310-Fusion-Audit-Student` hợp lệ.
+   - Mời collaborator: `@o0DzeroK0o` (Khanh), `@diepnguyentuan` (Điệp) và `@TrungKien0905` (Kiên) quyền **Write**.
+   - Nhóm đủ 4 thành viên; Coach đã xác nhận tên repo hiện tại `K5-L23-Day27-NguyenVanBao-2A20260310-Fusion-Audit-Student` hợp lệ.
 2. **Cài phụ thuộc & kiểm tra môi trường (PowerShell tại gốc repo):**
 
 ```powershell
@@ -217,11 +216,10 @@ python scripts/push_cvat_labels.py create --seq data/sequence_05 --zip ../d27-cv
 
 - **Chế độ:** **SONG SONG** với Khanh & Điệp từ phút 95–128; phút 128–135 **ĐỢI KHANH & ĐIỆP** push hết để chạy `--checkpoint submit`.
 
-### Bước 1 (Phút 95–115): Gửi số liệu Slide 1 & 4 cho Điệp (`103`) + Viết `report/team/group_report.md`
-1. Gửi cho Điệp nội dung ngắn gọn kèm con số cho:
-   - **Slide 1:** 6 ngưỡng trong `thresholds.yaml` và lý do từ phân bố `track_health_01..04.csv`.
-   - **Slide 4:** Tóm tắt kết quả `sequence_05` (`ket-qua/flags_holdout.csv`): bao nhiêu cờ, camera/track/frame nào, cờ nào đã xác nhận.
-2. Mở `report/team/group_report.md` và điền đầy đủ mục 2, 3, 4, 5 (**xóa sạch mọi dấu `...`** để qua `labkit --checkpoint submit`).
+### Bước 1 (Phút 95–112): Gửi số liệu Slide 1 & 4 cho Kiên (`104`)
+Gửi cho Kiên (`104`) nội dung ngắn gọn kèm con số để Kiên ghép vào `ket-qua/present.pdf` và `report/team/group_report.md`:
+- **Slide 1:** 6 ngưỡng trong `thresholds.yaml` và lý do từ phân bố `track_health_01..04.csv`.
+- **Slide 4:** Tóm tắt kết quả `sequence_05` (`ket-qua/flags_holdout.csv`): bao nhiêu cờ, camera/track/frame nào, cờ nào đã xác nhận.
 
 ### Bước 2 (Phút 115–128): Tạo & viết báo cáo cá nhân
 Tạo file `report/team/2A202603104_NguyenVanBao.md` từ mẫu:
@@ -236,11 +234,11 @@ Copy-Item report\team\MSSV_HoTen.md report\team\2A202603104_NguyenVanBao.md
 - **Mục 3:** Các tệp bạn phụ trách trong `ket-qua/` và `report/team/`.
 - **Mục 4:** Trả lời đầy đủ **3 câu Exit ticket** (5 điểm rubric!).
 
-### Bước 3 (Phút 128–135 — ĐỢI KHANH & ĐIỆP PUSH): Kiểm mốc cuối `submit` & Push
+### Bước 3 (Phút 128–135 — ĐỢI KHANH, ĐIỆP & KIÊN PUSH): Kiểm mốc cuối `submit` & Push
 
 ```powershell
-git add ket-qua/flags_holdout.csv report/team/group_report.md report/team/2A202603104_NguyenVanBao.md
-git commit -m "T5: hoan thien group_report va bao cao ca nhan 2A202603104"
+git add ket-qua/flags_holdout.csv report/team/2A202603104_NguyenVanBao.md
+git commit -m "T5: hoan thien bao cao ca nhan 2A202603104"
 git pull --rebase origin main
 python -m labkit --checkpoint submit
 git status --short
