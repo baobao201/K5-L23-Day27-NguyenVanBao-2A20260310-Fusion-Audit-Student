@@ -29,7 +29,18 @@
 | [Track 5 · size_plausible](audit_log.csv#L4-L5) | Cuboid dài 9,50 m ở 20/20 frame, vượt giới hạn chiều dài 6,00 m của lớp Car thêm 3,50 m. Sau lọc nền, mỗi frame còn 357–386 điểm trải 4,77 m dọc trục xe. Trên cam01, bề rộng hình chiếu so với detection lần lượt là 155,44/109,40 px tại frame 0 và 155,95/110,90 px tại frame 19. | **Đúng, hộp quá dài (`LBL`).** Ở frame 0 và 19, góc Top và Side cho thấy cụm điểm chỉ chiếm khoảng nửa chiều dài, thừa cả hai đầu. Ở hai frame này, cụm điểm và hộp cùng rộng 1,77 m, khớp với góc Front. Đề xuất chỉnh chiều dài track 5 ở frame 0–19 rồi kiểm lại giới hạn 3–6 m. |
 | [Track 90 · no_support](audit_log.csv#L6-L8) | Cả 8 frame từ 4 đến 11 có 0 điểm sau lọc nền. Hộp chiếu nằm trong ảnh. Tâm detection gần nhất cách 157,33 px và 157,93 px trên cam01 tại frame 4 và 11, cách 148,89 px trên cam05 tại frame 8. Cả ba vượt ngưỡng ghép 120 px. | **Đúng, thiếu điểm hỗ trợ.** Mục 11 trong CVAT có `track_id=90`. Ở frame 4, 8 và 11, góc Top hiện lưới điểm nền, Side và Front không có cụm điểm thân xe phía trên đáy. Nghi box ma (`LBL` hoặc `MDL`). Cần loại trừ che khuất trước khi xóa nhãn. |
 
-**Track 90 có bị xe khác che hết không?** Trên 8 frame từ 4 đến 11, cam01 và cam05 cho 16 hình chiếu hợp lệ. Cam03 không thấy hộp. Với từng hình chiếu, P2 tính diện tích phần giao với hợp các hình chữ nhật chiếu từ mọi cuboid khác rồi chia cho diện tích hộp 90. Mức phủ cao nhất là 28,89% trên cam01 và 28,53% trên cam05. Ngay cả khi tính cả các hộp ở phía sau, riêng các xe đã gán nhãn cũng không che kín vùng chiếu. Vật cản chưa có nhãn vẫn có thể tồn tại. Giữ [Hold cho track 90](decision.md) đến khi loại trừ che khuất trước khi xóa.
+**Thử sửa riêng chiều dài track 5.** Trên bản sao trong bộ nhớ, P2 đổi 9,50 m thành 4,77 m theo độ trải điểm LiDAR, giữ nguyên tâm, hướng, chiều rộng và chiều cao. Sau lọc nền với biên hộp 0,10 m như [hàm đếm điểm](../scripts/day27_geometry.py#L100-L105), hộp mới giữ đúng tập điểm cũ ở 20/20 frame, tổng cộng 7.443 điểm. Cờ `size_plausible` biến mất khi chạy lại luật trên bản sao.
+
+| Camera | Số cặp trước và sau | Trung vị sai số tuyệt đối về bề rộng (px) | Trung vị khoảng cách tâm (px) |
+| --- | ---: | ---: | ---: |
+| cam01 | 20 | 46,62 → 0,86 | 9,34 → 1,23 |
+| cam05 | 20 | 46,45 → 0,66 | 7,77 → 1,48 |
+
+Cả 40/40 phép chiếu vẫn ghép với cùng detection gần nhất và giảm cả hai sai số. Trên cam03, tâm hộp nằm ngoài mép phải ở cả hai cấu hình trong 20/20 frame nên không tính vào bảng. Kết quả ủng hộ [đề xuất Rework](decision.md) riêng chiều dài. P2 giữ nguyên nhãn gốc, task CVAT và tệp cờ.
+
+**Track 90 có bị xe khác che hết không?** Trên 8 frame từ 4 đến 11, cam01 và cam05 cho 16 hình chiếu hợp lệ. Cam03 không thấy hộp. Với từng hình chiếu, P2 tính diện tích phần giao với hợp các hình chữ nhật chiếu từ mọi cuboid khác rồi chia cho diện tích hộp 90. Mức phủ cao nhất là 28,89% trên cam01 và 28,53% trên cam05. Ngay cả khi tính cả các hộp ở phía sau, riêng các xe đã gán nhãn cũng không che kín vùng chiếu.
+
+Ở mỗi frame, P2 bỏ điểm thấp hơn hoặc bằng đáy hộp 90 cộng 0,20 m. Với mỗi điểm còn lại, P2 kéo tia từ gốc LiDAR qua điểm đó. Chỉ đếm điểm nằm giữa gốc LiDAR và giao điểm đầu tiên của tia với hộp 90. Có 20–33 điểm như vậy mỗi frame. Trong 8 frame, cả 208 điểm đều nằm trong hộp của track 1 (118 điểm) hoặc track 3 (90 điểm) khi tính biên 0,10 m. Phép thử không phát hiện thêm vật cản ngoài hai xe này ở các tia có điểm trả về. Vùng thiếu điểm vẫn có thể có vật cản. Giữ [Hold cho track 90](decision.md) và dùng lại ba ảnh đã ghi để kiểm trước khi quyết định xóa.
 
 ### Sequence 02 · Không có cờ với ngưỡng nhóm
 
