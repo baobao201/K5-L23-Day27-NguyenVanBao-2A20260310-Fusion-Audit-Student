@@ -36,9 +36,9 @@ Tóm tắt điểm **Song song** và điểm **Đợi nhau (Phụ thuộc)**:
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ track: Track `1` (`speed = 0.58 m/s`, 371 điểm LiDAR trong box; độ lệch chiếu `cam01: 0.96 px`, `cam05: 1.37 px`; các xe đỗ track 1–6 đều khớp, lệch 0.62–3.43 px)
+- Xe chạy track: Track `7` (`speed = 13.05 m/s`, 380 điểm LiDAR trong box; độ lệch chiếu `cam01: 0.78 px`, `cam03: 2.95 px`, `cam05: 2.27 px`; các xe chạy track 7–10 đều khớp, lệch 0.34–2.95 px)
+- Nhân chứng đang bất đồng (nếu có): Không có tại frame 0 — điểm LiDAR, cuboid 3D và hình chiếu lên cả 3 camera (`cam01`, `cam03`, `cam05`) đều đồng thuận (< 3.5 px, thấp hơn xa ngưỡng lô 0,5° ≈ 9 px)
 
 ## Cá nhân
 

@@ -1,12 +1,12 @@
 # Day 27 · ngưỡng của nhóm. Mỗi dòng một lý do lấy từ track_health_0N.csv.
 calib_deg: 0.5          # tiêu chí lô, không đổi
-calib_min_frames: 3     # lý do:
-moving_px: 6.0          # lý do:
-moving_speed_ms: 1.0    # lý do:
-size_cv: 0.05           # lý do:
-yaw_jump_deg: 120       # lý do:
-v_max_car_ms: 50        # lý do:
-no_support_frames: 3    # lý do:
+calib_min_frames: 3     # lý do: mỗi sequence dài 20 frame (10 Hz); 3 frame liên tiếp (0.3 s) tránh nhiễu 1-2 frame lẻ mà vẫn bắt bước nhảy calibration kéo dài
+moving_px: 6.0          # lý do: trên 41 track, trung vị độ lệch xe đỗ 2.4 px vs xe chạy 3.0 px (chênh 0.6 px); ngưỡng 6.0 px tách rõ lệch đồng bộ thời gian khỏi nhiễu ~1-3 px
+moving_speed_ms: 1.0    # lý do: trên 41 track, 25 xe đỗ có speed_ms 0.00-0.75 m/s, 16 xe chạy 6.77-13.36 m/s; mốc 1.0 m/s nằm giữa khoảng trống tách sạch 2 nhóm
+size_cv: 0.05           # lý do: 38/41 track có size_cv = 0.0, 2 track 0.0208-0.021 (seq03 track 4, 6), 1 track ngoại lai 0.1111 (seq01 track 3); ngưỡng 0.05 tách sạch đuôi phân bố
+yaw_jump_deg: 120       # lý do: 40/41 track có max_yaw_jump_deg = 0.0 deg, 1 track lật hướng 180.0 deg (seq03 track 2); ngưỡng 120 deg tách hoàn toàn lật hướng 180 deg
+v_max_car_ms: 50        # lý do: 16/16 xe chạy có speed_ms tối đa 13.36 m/s; ngưỡng 50 m/s (180 km/h) lọc riêng nhảy vị trí bất thường / ID swap giữa 2 frame liên tiếp
+no_support_frames: 3    # lý do: 40/41 track đủ 20 frame có residual, riêng seq04 track 90 chỉ có 8 frame và không có residual; 3 frame liên tiếp < 10 điểm tách box ma khỏi che khuất thoáng qua
 min_points: 10
 match_gate_px: 120
 car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
