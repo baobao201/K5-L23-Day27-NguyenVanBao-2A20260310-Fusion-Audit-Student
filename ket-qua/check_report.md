@@ -98,7 +98,7 @@ Mỗi bộ `sequence, frame, camera` mới chiếm một dòng theo [quy định
 
 | Sequence | Người xem | Lượt đã ghi | Bằng chứng |
 | --- | --- | ---: | --- |
-| [01](audit_log.csv#L9-L11) | P1 | 3 | [4 nhận xét của P1](../report/team/2A202603104_NguyenVanBao.md#L37-L41) dùng 3 ảnh. Xe đỗ 4 và xe chạy 9 cùng ở frame 8 trên cam03. Track 3 có 2 lượt trên cam01. |
+| [01](audit_log.csv#L9-L11) | P1 | 3 | [4 nhận xét của P1](../report/team/2A202603104_NguyenVanBao.md#L42-L46) dùng 3 ảnh. Xe đỗ 4 và xe chạy 9 cùng ở frame 8 trên cam03. Track 3 có 2 lượt trên cam01. |
 | [02](audit_log.csv#L2-L3) | P2 | 2 | Track 8, cam01, frame 0 và 4. |
 | [03](audit_log.csv#L12-L15) | P3 | 4 | Cam05, frame 0, 4, 12 và 13. Track 7 có 3 lượt chính, track 3 có 1 lượt chính. |
 | [04](audit_log.csv#L4-L8) | P2 | 5 | Track 5 có 2 lượt, track 90 đã đủ 3 lượt. |
@@ -110,7 +110,16 @@ Mỗi bộ `sequence, frame, camera` mới chiếm một dòng theo [quy định
 - P3 cũng cho phát đoạn 0–10 trên cam05. Cần xác định các frame thực sự hiển thị và cách tính lượt phát lại. Nếu cả đoạn đều tính, 11 ảnh cộng frame 12 và 13 là **13 lượt trên 03**, vượt trần 10. Chín frame còn lại trong đoạn chưa có thông tin riêng để ghi. Trong lúc đối soát, chỉ dùng lại ảnh đã ghi hoặc xem riêng 3D theo mục 3.
 - P3 đã xác nhận hướng cuboid đổi ở frame 5–6, nhưng [chưa xác định camera](../report/team/2A202603057_NguyenTuanDiep.md#L22). Chỉ tính thêm lượt nếu đã mở ảnh camera mới. Không cộng lượt cho riêng thao tác xem hướng 3D. Hai cờ đổi ID ở frame 11 → 12 vẫn chờ kiểm. Không suy ra lượt đã xem từ kế hoạch của công cụ P4.
 
-**Hold-out.** Dự kiến dành 5–8 lượt cho 05 sau khi P1 khóa ngưỡng và đối soát quỹ. P2 chỉ bổ sung những lượt thực tế do P1 hoặc P4 cung cấp đủ 7 trường.
+### T4 · Sequence 05, tách riêng khỏi precision 01–04
+
+[P1 báo đã chạy một lần](../report/team/2A202603104_NguyenVanBao.md#L37-L41) sau tag `lock-d27` (`b2254d3`). P2 đối chiếu [ngưỡng](thresholds.yaml) với tag và đọc [kết quả P1 đã đẩy](flags_holdout.csv) ở commit `657c714`. Ngưỡng khớp bản khóa. Ba dòng cờ chưa có `checked/correct`. Hiện chưa có lượt mở ảnh 05 nào được bàn giao cho P2.
+
+| Cờ | Phạm vi | Số đo do P1 cung cấp | Điểm cần đối chiếu |
+| --- | --- | --- | --- |
+| [calib_step](flags_holdout.csv#L2) | cam01, frame 12–19 | Cờ 0,75°. Xe đỗ / xe chạy từ 2,21 / 2,17 px lên 13,47 / 12,18 px. | So xe đỗ và xe chạy trên cam01 trước và sau bước 11 → 12. |
+| [implied_speed](flags_holdout.csv#L3-L4) | Track 3 và 8, frame 14 → 15 | Hai cờ 95 và 91 m/s. Khoảng nhảy 9,459 và 9,089 m giảm còn 0,038 và 0,654 m khi ghép chéo. | Kiểm vị trí hai xe và tính liên tục của ID trên cùng camera thấy cả hai, ưu tiên cam03 hoặc cam05 nếu phù hợp. |
+
+**Quỹ chung cho P1 và P4 trên 05.** Tạm dành tối đa **5 lượt mới cho cả hai người cộng lại**, mỗi track tối đa 3. Từ 16 lượt còn trên sổ, dự phòng 9 frame phát lại và tối đa 2 ảnh kiểm hướng chưa rõ camera ở 03. Phần dự phòng không thay đổi trần 10 lượt mỗi sequence. Ưu tiên cam01 ở frame 11 và 12, sau đó kiểm cả hai ID ở frame 14 và 15. Chỉ dùng lượt thứ năm nếu còn nghi vấn. Phối hợp để tránh mở trùng. P2 ghi theo lượt thực tế khi nhận đủ `seq, frame, track_id, cam, reviewer, reason, finding`.
 
 ## 6. Số liệu bàn giao Kiên (P4) cho slide và báo cáo nhóm
 
