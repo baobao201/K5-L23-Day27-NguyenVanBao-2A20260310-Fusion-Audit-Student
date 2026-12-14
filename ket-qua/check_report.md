@@ -1,10 +1,10 @@
 # Báo cáo bộ kiểm tra Camera–LiDAR · Day 27
 
-**N04 · Nhánh A · 41 track · 8 cờ · 7/30 lượt mở ảnh.** Hai cờ do P2 phụ trách đều có bằng chứng trên sequence 04. Sequence 02 không phát cờ với ngưỡng của nhóm. Sáu cờ còn lại có số đo đối chiếu, đang chờ kết quả xem ảnh từ P1 và P3.
+**N04 · Nhánh A · 41 track · 8 cờ · 7/30 lượt mở ảnh.** Đối chiếu trực quan trong CVAT 3D xác nhận cả hai cờ của sequence 04. Sequence 02 không phát cờ với ngưỡng của nhóm. Sáu cờ còn lại có số đo đối chiếu, đang chờ kết quả xem ảnh từ P1 và P3.
 
 ## 1. Bảng đúng/sai theo luật
 
-| Luật | Sequence | Cờ báo | Đã xem qua API | Đúng | Sai | Precision kỹ thuật (đúng/đã xem) | Vị trí |
+| Luật | Sequence | Cờ báo | Đã xem 3D | Đúng | Sai | Precision mẫu P2 (đúng/đã xem) | Vị trí |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
 | calib_step | [01](flags_01.csv#L2) | 1 | 0 | 0 | 0 | — | cam03, frame 8–19 |
 | moving_only | [03](flags_03.csv#L2) | 1 | 0 | 0 | 0 | — | cam05, frame 0–9 |
@@ -14,9 +14,9 @@
 | no_support | [04](flags_04.csv#L3) | 1 | 1 | 1 | 0 | 1/1 | Track 90, frame 4–11 |
 | **Tổng** | **01–04** | **8** | **2** | **2** | **0** | **2/2** | **Còn 6 cờ chưa có lượt xem** |
 
-**Cách tính.** Bảng ghi kết quả P2 đo tự động trên ảnh và cuboid đọc lại qua API CVAT 2.85, đối chiếu với LiDAR và detection 2D. Mỗi cờ tính một lần dù mở nhiều ảnh. Dấu — chỉ mẫu số bằng 0. [Hàm `size_drift()`](../scripts/fusion_checks_l2.py) sinh cả `size_drift` và `yaw_flip` nên tính hai dòng trong cùng luật. Hai ID đổi chỗ vẫn là hai cờ riêng.
+**Cách tính.** AI đã kiểm tra trực quan cuboid và điểm LiDAR trong giao diện Standard 3D của CVAT 2.85, job `D27-N04-seq04`. Kết quả được đối chiếu với số đo API, nhãn và detection 2D ở cùng frame. Mỗi cờ tính một lần dù mở nhiều ảnh. Dấu — chỉ mẫu số bằng 0. [Hàm `size_drift()`](../scripts/fusion_checks_l2.py) sinh cả `size_drift` và `yaw_flip` nên tính hai dòng trong cùng luật. Hai ID đổi chỗ vẫn là hai cờ riêng.
 
-**Giới hạn.** Các tệp `flags_01.csv` đến `flags_04.csv` của P1 còn trống `checked/correct`. Chưa có biên bản xem bằng mắt. Precision chính thức của nhóm chưa xác định. Mỗi luật có dưới 3 cờ nên cần đối chiếu đủ cả 8. Có dùng AI hỗ trợ tính toán và soạn báo cáo. Chương trình xử lý ảnh cục bộ, chỉ trả số liệu cho AI. Chạy lại sáu luật trong bộ nhớ với [ngưỡng nhóm](thresholds.yaml) cho đúng 2, 0, 4, 2 cờ theo thứ tự 01–04, khớp cả 8 dòng gốc.
+**Giới hạn.** Các tệp `flags_01.csv` đến `flags_04.csv` của P1 còn trống `checked/correct`. Kết quả 2/2 chỉ tính hai cờ P2 đã kiểm bằng AI. Nhóm chưa chốt precision cho cả bốn sequence. Mỗi luật có dưới 3 cờ nên cần đối chiếu đủ cả 8. Phần trực quan dùng ba góc Top, Side và Front của đám mây điểm. Số liệu camera lấy từ phép đo cục bộ trước đó. Kết quả không thay cho xác nhận cá nhân của học viên. Chạy lại sáu luật trong bộ nhớ với [ngưỡng nhóm](thresholds.yaml) cho đúng 2, 0, 4, 2 cờ theo thứ tự 01–04, khớp cả 8 dòng gốc.
 
 ## 2. Bằng chứng từ hai task của P2
 
@@ -26,8 +26,8 @@
 
 | Cờ | Kiểm tra độc lập | Đề xuất cho P1 và QC |
 | --- | --- | --- |
-| [Track 5 · size_plausible](audit_log.csv#L4-L5) | Cuboid dài 9,50 m ở 20/20 frame, vượt trần lớp Car 3,50 m. Sau lọc nền, mỗi frame còn 357–386 điểm trải 4,77 m dọc trục xe. Trên cam01, bề rộng hình chiếu so với detection lần lượt là 155,44/109,40 px tại frame 0 và 155,95/110,90 px tại frame 19. | Cờ đúng theo phép đo. Nghi hộp quá dài (`LBL`). Chỉnh riêng track 5 ở frame 0–19 nếu xác nhận trên ảnh. Kiểm lại hai đầu hộp, cụm điểm và giới hạn 3–6 m. |
-| [Track 90 · no_support](audit_log.csv#L6-L8) | Cả 8 frame từ 4 đến 11 có 0 điểm sau lọc nền. Hộp chiếu nằm trong ảnh. Tâm detection gần nhất cách 157,33 px và 157,93 px trên cam01 tại frame 4 và 11, cách 148,89 px trên cam05 tại frame 8. Cả ba vượt ngưỡng ghép 120 px. | Cờ thiếu điểm đúng. Nghi box ma (`LBL` hoặc `MDL`). Kiểm tra che khuất trước khi bỏ track 90. Không sửa toàn bộ sequence. |
+| [Track 5 · size_plausible](audit_log.csv#L4-L5) | Cuboid dài 9,50 m ở 20/20 frame, vượt trần lớp Car 3,50 m. Sau lọc nền, mỗi frame còn 357–386 điểm trải 4,77 m dọc trục xe. Trên cam01, bề rộng hình chiếu so với detection lần lượt là 155,44/109,40 px tại frame 0 và 155,95/110,90 px tại frame 19. | **Đúng, hộp quá dài (`LBL`).** Ở frame 0 và 19, góc Top và Side cho thấy cụm điểm chỉ chiếm khoảng nửa chiều dài, thừa cả hai đầu. Góc Front cho thấy bề ngang khớp hơn. Đề xuất chỉnh chiều dài track 5 ở frame 0–19 rồi kiểm lại giới hạn 3–6 m. |
+| [Track 90 · no_support](audit_log.csv#L6-L8) | Cả 8 frame từ 4 đến 11 có 0 điểm sau lọc nền. Hộp chiếu nằm trong ảnh. Tâm detection gần nhất cách 157,33 px và 157,93 px trên cam01 tại frame 4 và 11, cách 148,89 px trên cam05 tại frame 8. Cả ba vượt ngưỡng ghép 120 px. | **Đúng, thiếu điểm hỗ trợ.** Mục 11 trong CVAT có `track_id=90`. Ở frame 4, 8 và 11, góc Top hiện lưới điểm nền, Side và Front không có cụm điểm thân xe phía trên đáy. Nghi box ma (`LBL` hoặc `MDL`). Cần loại trừ che khuất trước khi xóa nhãn. |
 
 ### Sequence 02 · Đối chứng và thử ngưỡng
 
@@ -68,6 +68,6 @@ Tách xe chạy bằng `speed_ms > 1`. Trên cùng camera, lấy trung vị kho�
 
 ## 5. Nhật ký và nội dung Slide 2
 
-[Nhật ký P2](audit_log.csv) có **7 bộ sequence × frame × camera** khác nhau. 02 dùng 2 lượt cho track 8. 04 dùng 2 lượt cho track 5 và 3 lượt cho track 90. Không mở thêm track 90. Còn 23 lượt theo sổ, dự kiến tối đa 5 cho P1 trên 01, 10 cho P3 trên 03 và 8 cho 05 sau khi khóa ngưỡng. Lượt làm quen T1 không tính vào quỹ.
+[Nhật ký P2](audit_log.csv) có **7 bộ sequence × frame × camera** khác nhau. 02 dùng 2 lượt cho track 8. 04 dùng 2 lượt cho track 5 và 3 lượt cho track 90. Đối chiếu 3D tại 5 frame đã ghi ở 04 không phát sinh lượt ảnh mới. Track 90 đã đủ 3 lượt. Còn 23 lượt theo sổ, dự kiến tối đa 5 cho P1 trên 01, 10 cho P3 trên 03 và 8 cho 05 sau khi khóa ngưỡng. Lượt làm quen T1 không tính vào quỹ.
 
-**Slide 2.** Cờ đúng theo phép đo là track 5 của 04, hộp 9,50 m so với cụm điểm 4,77 m. Ví dụ báo nhầm là **thử nghiệm ngưỡng 1 px** trên 02/cam01 ở frame 0–3. Với cấu hình chính thức, P2 kiểm được 2/2 cờ có căn cứ và chưa gặp cờ sai. Ghi rõ hai cấu hình khi trình bày.
+**Slide 2.** Ở track 5 của 04, hai đầu hộp đều thừa trên góc Top và Side. Hộp dài 9,50 m trong khi cụm điểm chỉ trải 4,77 m. Ví dụ báo nhầm là **thử nghiệm ngưỡng 1 px** trên 02/cam01 ở frame 0–3. Với cấu hình chính thức, P2 kiểm được 2/2 cờ có căn cứ và chưa gặp cờ sai. Ghi rõ hai cấu hình khi trình bày.

@@ -23,7 +23,7 @@ Trong 21 track của sequence 02 và 04, cả 21 có hệ số biến thiên kí
 
 Nếu chỉ nhìn `size_cv = 0`, tôi sẽ xếp track 5 của sequence 04 cùng nhóm xe có kích thước ổn định. Khi đối chiếu chiều dài, tôi đổi thứ tự ưu tiên và đưa track này lên đầu danh sách kiểm tra. Cuboid dài **9,50 m** trong 20 frame, vượt trần lớp Car **3,50 m**. Một hộp có thể giữ nguyên kích thước sai suốt cả track.
 
-Tôi dùng chương trình đo trên ảnh và cuboid đọc từ API CVAT 2.85. Trên cam01, ở frame 0 và 19, hình chiếu của track 5 rộng 155,44 và 155,95 px, trong khi detection rộng 109,40 và 110,90 px. Ở cả hai thời điểm, cụm điểm LiDAR chỉ trải 4,77 m theo chiều dài xe. Vì vậy tôi đánh giá cờ `size_plausible` đúng theo số đo và đề xuất kiểm lại chiều dài của riêng track 5, frame 0–19. Đây là kiểm tra tự động, còn bước xác nhận bằng mắt của nhóm.
+Tôi dùng chương trình đo trên ảnh và cuboid đọc từ API CVAT 2.85. Trên cam01, ở frame 0 và 19, hình chiếu của track 5 rộng 155,44 và 155,95 px, trong khi detection rộng 109,40 và 110,90 px. Ở cả hai thời điểm, cụm điểm LiDAR chỉ trải 4,77 m theo chiều dài xe. Vì vậy tôi đánh giá cờ `size_plausible` đúng theo số đo và đề xuất kiểm lại chiều dài của riêng track 5, frame 0–19. Khi đối chiếu trực quan bằng AI trong CVAT 3D ở cả hai frame, góc Top và Side đều cho thấy hai đầu hộp nhô ra khỏi cụm điểm. Ở góc Front, bề ngang hộp gần khớp với cụm điểm. Kết quả ủng hộ sửa chiều dài trước.
 
 ### Dấu hiệu phân biệt calibration và đồng bộ
 
@@ -32,9 +32,9 @@ Tôi tin nhất vào thay đổi của xe đỗ so với xe chạy trên cùng c
 ## 3. Bằng chứng
 
 - [Bảng sức khỏe 02](../../ket-qua/track_health_02.csv) và [04](../../ket-qua/track_health_04.csv) làm căn cứ chọn ngưỡng. Tôi đã kiểm tra lại 408 cuboid thuộc 21 track sau khi nạp hai task CVAT, không sửa nhãn gốc của bài kiểm định.
-- [Nhật ký, dòng 2–3](../../ket-qua/audit_log.csv#L2-L3) ghi hai lượt đối chứng trên 02, track 8. [Dòng 4–8](../../ket-qua/audit_log.csv#L4-L8) ghi năm lượt trên 04 cho track 5 và 90. Track 90 có 0 điểm hỗ trợ trong cả 8 frame và không ghép được với detection trong phạm vi 120 px.
-- [Báo cáo bộ kiểm tra](../../ket-qua/check_report.md) tổng hợp 8 cờ theo 6 luật, kết quả thử ngưỡng và số liệu slide 2–3. Nhật ký hiện dùng **7/30 lượt**. Hai cờ P2 kiểm tra qua API đều có căn cứ (**2/2**). Còn sáu cờ của 01 và 03 chờ kết quả xem ảnh từ P1 và P3. Tôi không tính các cờ này vào mẫu đã xem.
-- AI hỗ trợ tổng hợp số liệu và soạn báo cáo. Tôi đối chiếu kết quả bằng cách chạy lại các luật trên 01–04, kiểm số liệu từ nhãn, LiDAR và detection 2D, rồi so với nhật ký. Chương trình đo ảnh chạy cục bộ.
+- [Nhật ký, dòng 2–3](../../ket-qua/audit_log.csv#L2-L3) ghi hai lượt đối chứng trên 02, track 8. [Dòng 4–8](../../ket-qua/audit_log.csv#L4-L8) ghi năm lượt trên 04 cho track 5 và 90. Trong CVAT, mục 11 mang thuộc tính `track_id=90`. Ở frame 4, 8 và 11, góc Top cho thấy lưới điểm nền, còn Side và Front không có cụm điểm thân xe. Số liệu xác nhận 0 điểm hỗ trợ trong 8 frame. Đây là bằng chứng cho cờ `no_support`, còn giả thuyết box ma cần loại trừ che khuất.
+- [Báo cáo bộ kiểm tra](../../ket-qua/check_report.md) tổng hợp 8 cờ theo 6 luật, kết quả thử ngưỡng và số liệu slide 2–3. Nhật ký hiện dùng **7/30 lượt**. Cả hai cờ P2 đều khớp giữa quan sát 3D bằng AI và số đo qua API (**2/2**). Xem lại 5 frame đã ghi không tăng số lượt. Còn sáu cờ của 01 và 03 chờ kết quả xem ảnh từ P1 và P3. Tôi không tính các cờ này vào mẫu đã xem.
+- AI hỗ trợ đọc trực quan các góc nhìn LiDAR trong CVAT, tổng hợp số liệu và soạn báo cáo. Tôi đối chiếu kết quả bằng cách chạy lại các luật trên 01–04, kiểm số liệu từ nhãn, LiDAR và detection 2D, rồi so với nhật ký. Các số đo camera do chương trình cục bộ tính. Phần quan sát 3D do AI thực hiện.
 
 ## 4. Exit ticket
 
